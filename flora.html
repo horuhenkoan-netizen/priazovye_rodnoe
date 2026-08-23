@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Флора и Фауна Донецкого Приазовья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== variables ===== */
+    :root {
+      --color-bg: #ffffff;
+      --color-black: #1b1b1b;
+      --color-gray: #eeeeee;
+      --color-white: #ffffff;
+      --color-name: #414f58;
+      --color-latin: #6d8493;
+      --color-bloom: #9cf9c2;
+      --color-ok: #2e7d4f;
+      --color-err: #b3402e;
+      --font-display: "Libertinus Sans", serif;
+      --font-body: "Inter", sans-serif;
+      --page-margin: 10.49%;
+    }
+
+    /* ===== reset ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--color-bg);
+      font-family: var(--font-body);
+      color: var(--color-black);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+
+    /* ===== hero ===== */
+    .hero {
+      position: relative;
+      height: min(40vw, 560px);
+      min-height: 420px;
+      background: url("images/hero.jpg") center / cover no-repeat;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .hero__brush {
+      position: absolute;
+      bottom: 0;
+      left: -17.6%;
+      width: 131.6%;
+      max-width: none;
+      height: auto;
+      aspect-ratio: 1895.77 / 166.816;
+      transform: translateY(52.2%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero__back {
+      position: absolute;
+      top: 28px;
+      left: var(--page-margin);
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-white);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .hero__back:hover { background: rgba(255, 255, 255, 0.15); }
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      padding: clamp(96px, 10vw, 150px) 6% 0 var(--page-margin);
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(38px, 4.9vw, 70px);
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--color-white);
+      letter-spacing: 0.01em;
+      max-width: 17em;
+    }
+    .hero__title .line { display: block; }
+    .hero__lede {
+      margin-top: clamp(18px, 2vw, 28px);
+      max-width: 560px;
+      font-size: clamp(15px, 1.39vw, 19px);
+      line-height: 1.45;
+      color: var(--color-white);
+    }
+
+    /* ===== секции ===== */
+    .section {
+      max-width: 1091px;
+      margin: 0 auto;
+      padding: clamp(56px, 6.1vw, 96px) 24px 0;
+    }
+    .section:last-of-type { padding-bottom: clamp(64px, 8vw, 120px); }
+    .section__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(30px, 3.6vw, 52px);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .section__lede {
+      margin-top: 22px;
+      max-width: 680px;
+      font-size: clamp(15px, 1.39vw, 19px);
+      line-height: 1.5;
+    }
+
+    /* ===== карточки растений (из Figma) ===== */
+    .plants {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+      gap: 26px;
+      margin-top: clamp(36px, 3.6vw, 54px);
+    }
+    .plant {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: var(--color-white);
+      filter: drop-shadow(0px 4px 20px rgba(0, 0, 0, 0.08));
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+    .plant__img {
+      height: 300px;
+      border-radius: 15px 15px 0 0;
+      overflow: hidden;
+      background: #f7f7f5;
+    }
+    .plant__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .plant__img--soon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: repeating-linear-gradient(45deg, #eef3ec, #eef3ec 11px, #e3ebe0 11px, #e3ebe0 22px);
+    }
+    .plant__soon-label {
+      background: #fff;
+      border: 1px solid #cfd8cd;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: var(--color-latin);
+    }
+    .plant__footer {
+      background: var(--color-white);
+      border-radius: 0 0 16px 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      justify-content: center;
+    }
+    .plant__name {
+      font-weight: 500;
+      font-size: 19px;
+      color: var(--color-name);
+      line-height: 1.2;
+    }
+    .plant__latin {
+      font-size: 13px;
+      color: var(--color-latin);
+      font-style: italic;
+    }
+    .plant__months {
+      margin-top: 3px;
+      font-size: 13px;
+      color: #7a8a80;
+    }
+    .plant.is-dim {
+      opacity: 0.3;
+      filter: grayscale(0.65) drop-shadow(0px 4px 20px rgba(0, 0, 0, 0.05));
+    }
+    .plant--clickable { cursor: pointer; }
+    .plant--clickable:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    /* ===== модалка с большим фото ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.62);
+      backdrop-filter: blur(2px);
+      animation: lb-fade 0.2s ease;
+    }
+    .lightbox__dialog {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(280px, 460px) minmax(300px, 440px);
+      max-width: 900px;
+      width: 100%;
+      max-height: 88vh;
+      background: var(--color-white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+      animation: lb-pop 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    @keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes lb-pop {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .lightbox__photo {
+      background: #f2f1ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox__photo img {
+      width: 100%;
+      height: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+    }
+    .lightbox__photo--soon {
+      background: repeating-linear-gradient(45deg, #eef3ec, #eef3ec 11px, #e3ebe0 11px, #e3ebe0 22px);
+      min-height: 320px;
+      color: var(--color-latin);
+      font-size: 14px;
+    }
+    .lightbox__body {
+      padding: clamp(24px, 3vw, 40px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox__name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .lightbox__latin {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--color-latin);
+      margin-top: -4px;
+    }
+    .lightbox__desc {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #444;
+    }
+    .lightbox__months {
+      font-size: 14px;
+      color: #7a8a80;
+    }
+    .lightbox__close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 24px;
+      line-height: 1;
+      color: var(--color-black);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .lightbox__close:hover { background: #fff; transform: scale(1.08); }
+    .plant__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 5px;
+      padding: 3px 7px;
+      border: 1.5px solid;
+    }
+    .tag--red { color: #a4372a; border-color: #a4372a; }
+    .tag--endemic { color: #2f8f57; border-color: #2f8f57; }
+    .tag--relict { color: #8a6d3b; border-color: #8a6d3b; }
+    .tag--guard { color: #6b7a52; border-color: #6b7a52; }
+    .plant__desc {
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #55606a;
+    }
+
+    /* ===== ботанические сокровища (3 группы) ===== */
+    .treasures {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: clamp(28px, 3vw, 42px);
+    }
+    .treasure {
+      border: 2px solid var(--color-black);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .treasure__name {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+    .treasure__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .treasure__dot--relict { background: #8a6d3b; }
+    .treasure__dot--endemic { background: #2f8f57; }
+    .treasure__dot--red { background: #a4372a; }
+    .treasure__text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    /* ===== фильтр по группам ===== */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: clamp(36px, 3.6vw, 54px);
+    }
+    .filters__label {
+      font-size: 14px;
+      color: #888;
+      margin-right: 4px;
+    }
+    .filter-chip {
+      font-family: var(--font-body);
+      font-size: 14px;
+      padding: 8px 16px;
+      border: 1.5px solid #cfcfc9;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--color-black);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-chip:hover { border-color: var(--color-black); }
+    .filter-chip.is-active {
+      background: var(--color-black);
+      color: #fff;
+      border-color: var(--color-black);
+    }
+
+    /* ===== кольцевой календарь цветения ===== */
+    .calendar {
+      margin-top: clamp(44px, 4.5vw, 70px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .calendar__title {
+      align-self: flex-start;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(24px, 2.5vw, 36px);
+      text-transform: uppercase;
+    }
+    .calendar__hint {
+      align-self: flex-start;
+      margin-top: -8px;
+      font-size: 15px;
+      color: #666;
+    }
+    .months {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .month-chip {
+      font-family: var(--font-body);
+      font-size: 14px;
+      padding: 7px 14px;
+      border: 1.5px solid #cfcfc9;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--color-black);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .month-chip:hover:not(.is-off) { border-color: var(--color-black); }
+    .month-chip.is-active {
+      background: var(--color-black);
+      color: #fff;
+      border-color: var(--color-black);
+    }
+    .month-chip.is-off { color: #c0c0c0; cursor: default; }
+    .ring {
+      width: min(560px, 100%);
+      height: auto;
+      overflow: visible;
+    }
+    .ring__arc {
+      fill: none;
+      stroke: #bcdcc7;
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke 0.2s ease, opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+    .ring__arc.is-hit { stroke: #2f8f57; stroke-width: 6; }
+    .ring__arc.is-mute { opacity: 0.13; }
+    .ring__spoke { stroke: #e3e3df; stroke-width: 1; stroke-dasharray: 3 4; }
+    .ring__outline { fill: none; stroke: var(--color-black); stroke-width: 1.5; }
+    .ring__month {
+      font-family: var(--font-body);
+      font-size: 13px;
+      fill: #555;
+      cursor: pointer;
+      transition: fill 0.15s ease;
+    }
+    .ring__month:hover { fill: var(--color-black); }
+    .ring__month.is-active { fill: var(--color-black); font-weight: 700; }
+    .ring__month.is-off { fill: #c6c6c6; }
+    .ring__wedge { fill: rgba(47, 143, 87, 0.08); transition: opacity 0.2s ease; }
+    .ring__center-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      fill: var(--color-black);
+      text-transform: uppercase;
+    }
+    .ring__center-sub {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: #8a8a8a;
+    }
+    .calendar__status {
+      font-size: 16px;
+      color: #444;
+      min-height: 24px;
+      text-align: center;
+    }
+    .calendar__status b { color: var(--color-black); }
+
+    /* ===== карточки животных ===== */
+    .animals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: clamp(36px, 3.6vw, 54px);
+    }
+    .animal {
+      border: 2px solid var(--color-black);
+      border-radius: 8px;
+      background: var(--color-white);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .animal:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+    .animal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .animal__name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .animal__latin {
+      font-size: 13px;
+      color: var(--color-latin);
+    }
+    .animal__text {
+      font-size: 15px;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .animal__badge {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #a4372a;
+      border: 1.5px solid #a4372a;
+      border-radius: 6px;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+
+    /* ===== викторина ===== */
+    .quiz-block { margin-top: clamp(48px, 5vw, 76px); }
+    .quiz-heading {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .quiz-sub {
+      margin-top: 12px;
+      max-width: 680px;
+      font-size: clamp(15px, 1.39vw, 18px);
+      line-height: 1.5;
+      color: #555;
+    }
+    .quiz {
+      margin-top: clamp(36px, 3.6vw, 54px);
+      border: 2px solid var(--color-black);
+      border-radius: 16px;
+      padding: clamp(24px, 3vw, 44px);
+      max-width: 720px;
+    }
+    .quiz__progress {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    .quiz__question {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.2vw, 30px);
+      line-height: 1.25;
+    }
+    .quiz__options {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .quiz__option {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 14px 18px;
+      background: var(--color-white);
+      border: 2px solid #c9c9c4;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+    .quiz__option:hover:not(:disabled) {
+      border-color: var(--color-black);
+      transform: translateX(2px);
+    }
+    .quiz__option:disabled { cursor: default; }
+    .quiz__option--correct {
+      border-color: var(--color-ok);
+      background: #e9f6ee;
+      color: var(--color-ok);
+      font-weight: 500;
+    }
+    .quiz__option--wrong {
+      border-color: var(--color-err);
+      background: #faeae6;
+      color: var(--color-err);
+    }
+    /* вопрос на соответствие */
+    .quiz__match {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .quiz__match-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .quiz__match-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--color-name);
+    }
+    .quiz__match-arrow { color: #bbb; }
+    .quiz__match-select {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-style: italic;
+      padding: 11px 14px;
+      background: #fff;
+      border: 2px solid #c9c9c4;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .quiz__match-select:disabled { cursor: default; opacity: 1; }
+    .quiz__match-select.is-correct {
+      border-color: var(--color-ok);
+      background: #e9f6ee;
+      color: var(--color-ok);
+    }
+    .quiz__match-select.is-wrong {
+      border-color: var(--color-err);
+      background: #faeae6;
+      color: var(--color-err);
+    }
+    .quiz__note {
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #555;
+      min-height: 44px;
+    }
+    .quiz__next {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      background: var(--color-black);
+      color: var(--color-white);
+      border: 2px solid var(--color-black);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .quiz__next:hover { background: var(--color-white); color: var(--color-black); }
+    .quiz__next[hidden] { display: none; }
+    .quiz__result { text-align: center; padding: 20px 0; }
+    .quiz__score {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1;
+    }
+    /* награда за хорошее прохождение */
+    .quiz__reward {
+      margin-top: 26px;
+      padding: 24px;
+      border: 2px solid var(--color-ok);
+      border-radius: 14px;
+      background: #eef8f1;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      text-align: left;
+    }
+    .quiz__reward-qr {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid #cfe6d8;
+    }
+    .quiz__reward-body { flex: 1; min-width: 0; }
+    .quiz__reward-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 26px);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .quiz__reward-text {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #3a5545;
+    }
+    .quiz__reward-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 11px 20px;
+      background: var(--color-ok);
+      color: #fff;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .quiz__reward-btn:hover { background: #256b41; }
+    .quiz__retry-note {
+      margin-top: 22px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #555;
+    }
+    @media (max-width: 560px) {
+      .quiz__reward { flex-direction: column; text-align: center; }
+      .quiz__reward-body { text-align: center; }
+    }
+    .quiz__verdict { margin-top: 14px; font-size: 17px; }
+
+    /* ===== футер ===== */
+    .footer {
+      border-top: 1px solid #e3e3e0;
+      margin-top: clamp(56px, 6vw, 90px);
+      padding: 28px 24px 36px;
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+    }
+    .footer a { color: var(--color-black); }
+
+    /* ===== мягкие анимации ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(26px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .hero__title .line { animation: rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+      .hero__title .line:nth-child(1) { animation-delay: 0.1s; }
+      .hero__title .line:nth-child(2) { animation-delay: 0.25s; }
+      .hero__lede { animation: rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s both; }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== игра «Тотемное животное» ===== */
+    .totem {
+      background: radial-gradient(120% 140% at 20% 0%, #24402f 0%, #16261c 55%, #101a13 100%);
+      color: #f4f1e9;
+      padding: clamp(56px, 7vw, 104px) 24px;
+      margin-top: clamp(56px, 6vw, 90px);
+    }
+    .totem__inner { max-width: 1000px; margin: 0 auto; }
+    .totem__eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9cc7ab;
+    }
+    .totem__title {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(32px, 4.2vw, 60px);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .totem__lede {
+      margin-top: 16px;
+      max-width: 560px;
+      font-size: clamp(15px, 1.4vw, 19px);
+      line-height: 1.5;
+      color: #d7e0d5;
+    }
+    .totem__form {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .totem__select {
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.06);
+      color: #f4f1e9;
+      cursor: pointer;
+      min-width: 120px;
+    }
+    .totem__select option { color: #1b1b1b; }
+    .totem__btn {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 16px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      border: none;
+      background: #6fbf8b;
+      color: #10231a;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .totem__btn:hover { background: #8ad3a4; transform: translateY(-2px); }
+    .totem__result {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: minmax(240px, 360px) 1fr;
+      gap: clamp(20px, 3vw, 40px);
+      align-items: center;
+      background: #fbfaf6;
+      color: #1b1b1b;
+      border-radius: 18px;
+      padding: clamp(20px, 2.5vw, 32px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .totem__result[hidden] { display: none; }
+    .totem__result.is-shown { opacity: 1; transform: translateY(0); }
+    .totem__photo {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f2f1ee;
+      aspect-ratio: 4 / 5;
+    }
+    .totem__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .totem__sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #2f8f57;
+    }
+    .totem__sign span:first-child { font-size: 26px; }
+    .totem__animal {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .totem__animal-latin {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--color-latin);
+      margin-top: 2px;
+    }
+    .totem__badge { margin-top: 12px; }
+    .totem__desc {
+      margin-top: 14px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: #40484f;
+    }
+    .totem__again {
+      margin-top: 18px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid #1b1b1b;
+      background: transparent;
+      color: #1b1b1b;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .totem__again:hover { background: #1b1b1b; color: #fff; }
+
+    /* ===== адаптив ===== */
+    @media (max-width: 900px) {
+      :root { --page-margin: 6%; }
+      .animals { grid-template-columns: 1fr; }
+      .plant__img { height: 260px; }
+      .treasures { grid-template-columns: 1fr; }
+      .lightbox__dialog {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        max-height: 90vh;
+      }
+      .lightbox__photo img { max-height: 42vh; }
+      .totem__result { grid-template-columns: 1fr; }
+      .totem__photo { max-width: 320px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <a class="hero__back" href="index.html">&#8592; На главную</a>
+    <div class="hero__content">
+      <h1 class="hero__title">
+        <span class="line">Флора и Фауна</span>
+        <span class="line">Донецкого Приазовья</span>
+      </h1>
+      <p class="hero__lede">
+        Заповедник «Хомутовская степь» бережёт последний нетронутый кусочек
+        дикой степи: узнаем её цветы и зверей — и проверим себя в викторине.
+      </p>
+    </div>
+    <img class="hero__brush" src="images/brush.svg" alt="" aria-hidden="true" />
+  </section>
+
+  <!-- РАСТЕНИЯ -->
+  <section class="section" id="plants">
+    <h2 class="section__title">Растения Хомутовской степи</h2>
+    <p class="section__lede">
+      Хомутовская степь — живой музей древней флоры: здесь сохранились виды,
+      пережившие ледниковые эпохи и исчезнувшие с большей части планеты. Особенно
+      ценны три группы растений.
+    </p>
+
+    <!-- ботанические сокровища: три группы -->
+    <div class="treasures">
+      <div class="treasure">
+        <span class="treasure__name"><span class="treasure__dot treasure__dot--relict"></span>Реликты</span>
+        <p class="treasure__text">«Живые ископаемые», сохранившиеся с древних геологических эпох и рассказывающие о природе далёкого прошлого.</p>
+      </div>
+      <div class="treasure">
+        <span class="treasure__name"><span class="treasure__dot treasure__dot--endemic"></span>Эндемики</span>
+        <p class="treasure__text">Уникальные растения, которые встречаются только в этом регионе и больше нигде в мире.</p>
+      </div>
+      <div class="treasure">
+        <span class="treasure__name"><span class="treasure__dot treasure__dot--red"></span>Красная книга</span>
+        <p class="treasure__text">Виды под угрозой исчезновения, которым нужна особая защита человека.</p>
+      </div>
+    </div>
+
+    <!-- кольцевой календарь цветения -->
+    <div class="calendar">
+      <h3 class="calendar__title">Календарь цветения</h3>
+      <div class="months" id="monthChips"></div>
+      <svg class="ring" id="ring" viewBox="0 0 560 560" role="img" aria-label="Кольцевой календарь цветения Хомутовской степи"></svg>
+      <p class="calendar__status" id="calStatus">Наведите на месяц, чтобы увидеть, какие растения цветут.</p>
+    </div>
+
+    <!-- фильтр по группам -->
+    <div class="filters" id="groupFilters">
+      <span class="filters__label">Показать:</span>
+    </div>
+
+    <!-- каталог видов -->
+    <div class="plants" id="catalog"></div>
+
+    <!-- викторина о растениях -->
+    <div class="quiz-block">
+      <h3 class="quiz-heading">Викторина: растения степи</h3>
+      <p class="quiz-sub">
+        Выбор ответа, «верно или неверно» и задание на соответствие латинских
+        названий. Отвечай — и сразу узнаешь результат.
+      </p>
+      <div class="quiz" id="plantQuiz">
+        <p class="quiz__progress"></p>
+        <h3 class="quiz__question"></h3>
+        <div class="quiz__options"></div>
+        <p class="quiz__note"></p>
+        <button class="quiz__next" hidden>Дальше</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЖИВОТНЫЕ -->
+  <section class="section" id="animals">
+    <h2 class="section__title">Животные Хомутовской степи</h2>
+    <p class="section__lede">
+      Хомутовская степь — один из старейших степных заповедников Восточной Европы:
+      здесь обитают более 250 видов позвоночных, свыше 100 видов птиц и тысячи
+      насекомых. Многие занесены в Красную книгу. Ниже — самые характерные
+      охраняемые виды; выберите группу, чтобы отфильтровать, и нажмите на карточку,
+      чтобы увидеть большое фото.
+    </p>
+
+    <!-- кольцевой календарь наблюдений за птицами -->
+    <div class="calendar">
+      <h3 class="calendar__title">Календарь наблюдений за птицами</h3>
+      <div class="months" id="birdMonthChips"></div>
+      <svg class="ring" id="birdRing" viewBox="0 0 560 560" role="img" aria-label="Кольцевой календарь наблюдений за птицами"></svg>
+      <p class="calendar__status" id="birdCalStatus">Наведите на месяц, чтобы увидеть, каких птиц можно встретить.</p>
+    </div>
+
+    <div class="filters" id="faunaFilters">
+      <span class="filters__label">Показать:</span>
+    </div>
+
+    <div class="plants" id="fauna"></div>
+
+    <!-- викторина о животных -->
+    <div class="quiz-block">
+      <h3 class="quiz-heading">Викторина: животные степи</h3>
+      <p class="quiz-sub">
+        «Знаток Красной книги»: выбор ответа, «кто лишний», «правда или ложь» и
+        задания на соответствие. Отвечай — и сразу узнаешь результат.
+      </p>
+      <div class="quiz" id="animalQuiz">
+        <p class="quiz__progress"></p>
+        <h3 class="quiz__question"></h3>
+        <div class="quiz__options"></div>
+        <p class="quiz__note"></p>
+        <button class="quiz__next" hidden>Дальше</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА: ТОТЕМНОЕ ЖИВОТНОЕ -->
+  <section class="totem" id="totem">
+    <div class="totem__inner">
+      <p class="totem__eyebrow">Игра</p>
+      <h2 class="totem__title">Какое ты тотемное животное степи?</h2>
+      <p class="totem__lede">
+        У каждого знака зодиака есть свой покровитель среди обитателей Хомутовской
+        степи. Введи дату рождения — и узнай, кто твой тотем.
+      </p>
+      <form class="totem__form" id="totemForm">
+        <select class="totem__select" id="totemDay" aria-label="День рождения"></select>
+        <select class="totem__select" id="totemMonth" aria-label="Месяц рождения"></select>
+        <button class="totem__btn" type="submit">Узнать</button>
+      </form>
+      <div class="totem__result" id="totemResult" hidden>
+        <div class="totem__photo"><img id="totemImg" alt="" /></div>
+        <div class="totem__body">
+          <p class="totem__sign"><span id="totemEmoji"></span><span id="totemSign"></span></p>
+          <h3 class="totem__animal" id="totemAnimal"></h3>
+          <p class="totem__animal-latin" id="totemLatin"></p>
+          <div class="totem__badge" id="totemBadge"></div>
+          <p class="totem__desc" id="totemDesc"></p>
+          <button class="totem__again" id="totemAgain" type="button">Выбрать другую дату</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- модалка с большим фото растения -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox__backdrop" data-close></div>
+    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lbName">
+      <button class="lightbox__close" id="lbClose" aria-label="Закрыть">&times;</button>
+      <div class="lightbox__photo" id="lbPhoto"></div>
+      <div class="lightbox__body">
+        <h3 class="lightbox__name" id="lbName"></h3>
+        <p class="lightbox__latin" id="lbLatin"></p>
+        <div class="plant__tags" id="lbTags"></div>
+        <p class="lightbox__months" id="lbMonths"></p>
+        <p class="lightbox__desc" id="lbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <a href="index.html">Открываю родное Приазовье</a> · Флора и Фауна Донецкого Приазовья
+  </footer>
+
+  <script>
+    // ===== данные: растения и месяцы цветения (по календарю степи) =====
+    const MONTHS = ["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
+    // start/end — индексы месяцев (0=Янв), включительно
+    // tags: "relict" (реликт), "endemic" (эндемик), "red" (Красная книга)
+    const PLANTS = [
+      { name: "Тюльпан Шренка", latin: "Tulipa schrenkii", start: 3, end: 4, img: "images/plant-tulip.jpg?v=2",
+        tags: ["relict", "red"],
+        desc: "Один из самых красивых диких тюльпанов степей. Цветёт весной, окраска — от жёлтой до насыщенно-красной. Массовый сбор и распашка сильно сократили его численность." },
+      { name: "Пион тонколистный", latin: "Paeonia tenuifolia", start: 3, end: 4, img: "images/plant-peony.jpg",
+        tags: ["relict", "red"],
+        desc: "Яркое весеннее растение с ярко-красными цветками и тонко рассечёнными листьями. Встречается редко, страдает от уничтожения степных участков." },
+      { name: "Ирис карликовый", latin: "Iris pumila", start: 3, end: 4, img: "images/plant-iris.jpg",
+        tags: ["red"],
+        desc: "Невысокий, но очень яркий ирис с фиолетовыми, жёлтыми или голубыми цветками. Приспособлен к засухе, но редеет из-за разрушения природных участков." },
+      { name: "Звёздочки азовские", latin: "Gagea alexeenkoana", start: 3, end: 4, img: "images/plant-gagea.jpg",
+        tags: ["endemic"],
+        desc: "Редкое многолетнее луковичное растение с небольшими ярко-жёлтыми цветками. Цветёт ранней весной и становится одним из первых украшений степи. Встречается на ограниченной территории Приазовья, относится к эндемичным видам и нуждается в охране." },
+      { name: "Эфедра двуколосковая", latin: "Ephedra distachya", start: 3, end: 4, img: "images/plant-ephedra.jpg",
+        tags: ["relict", "endemic", "red"],
+        desc: "Вечнозелёный кустарник с зелёными членистыми побегами. Растёт на сухих степных и пустынных участках, очень устойчив к засухе. Занесён в Красную книгу." },
+      { name: "Калофака волжская", latin: "Calophaca wolgarica", start: 4, end: 5, img: "images/plant-calophaca.jpg",
+        tags: ["red"],
+        desc: "Многолетний степной кустарник семейства Бобовые. Весной покрывается ярко-жёлтыми цветками, похожими на цветки акации, а после образует небольшие бобы с семенами." },
+      { name: "Дельфиниум ярко-красный", latin: "Delphinium puniceum", start: 4, end: 5, img: "images/plant-delphinium.jpg?v=2",
+        tags: ["red"],
+        desc: "Многолетнее растение семейства Лютиковые с ярко-красными цветками в длинном кистевидном соцветии. Растёт на целинных степных участках." },
+      { name: "Вероника азовская", latin: "Veronica azovica", start: 4, end: 5, img: "images/plant-veronica.jpg",
+        tags: ["relict", "endemic", "red"],
+        desc: "Многолетнее травянистое растение с мелкими голубыми цветками. Редеет из-за распашки степей." },
+      { name: "Катран татарский", latin: "Crambe tataria", start: 4, end: 5, img: "images/plant-crambe.jpg",
+        tags: ["relict", "red"],
+        desc: "Многолетнее степное растение семейства Капустные с крупным корнем и крупными листьями." },
+      { name: "Паронихия головчатая", latin: "Paronychia cephalotes", start: 4, end: 6, img: "images/plant-paronychia.jpg",
+        tags: ["relict", "endemic"],
+        desc: "Редкое многолетнее травянистое растение с мелкими беловато-зелёными цветками, собранными в плотные головчатые соцветия. Растёт на сухих каменистых и степных участках. Ценный представитель степной флоры, нуждается в охране как редкий вид." },
+      { name: "Ковыль перистый", latin: "Stipa pennata", start: 4, end: 6, img: "images/plant-stipa-pennata.jpg",
+        tags: ["red"],
+        desc: "Один из символов степи. Образует «волны» из серебристых колосьев. Очень чувствителен к распашке и выпасу, поэтому занесён в Красную книгу." },
+      { name: "Ковыль азовский", latin: "Stipa azovica", start: 4, end: 6, img: "images/plant-stipa-azovica.jpg",
+        tags: ["relict", "endemic", "red"],
+        desc: "Узкий приазовский эндемик южных степей. Как и другие ковыли, образует серебристые «волны» и чувствителен к распашке." },
+      { name: "Ковыль украинский", latin: "Stipa ucrainica", start: 4, end: 6, img: "images/plant-stipa-ucrainica.jpg",
+        tags: ["relict", "endemic", "red"],
+        desc: "Один из самых редких ковылей — встречается практически только в Хомутовской степи." },
+      { name: "Ковыль Браунера", latin: "Stipa borysthenica", start: 4, end: 6, img: "images/plant-stipa-borysthenica.jpg",
+        tags: ["relict", "endemic", "red"],
+        desc: "Ковыль южных степей: серебристые колосья образуют характерные «волны». Занесён в Красную книгу." }
+    ];
+    const TAG_LABEL = { relict: "Реликт", endemic: "Эндемик", red: "Красная книга" };
+    const TAG_CLASS = { relict: "tag--relict", endemic: "tag--endemic", red: "tag--red" };
+    const blooms = (p, m) => m >= p.start && m <= p.end;
+    const monthsWithData = [...new Set(PLANTS.flatMap(p => {
+      const a = []; for (let m = p.start; m <= p.end; m++) a.push(m); return a;
+    }))];
+
+    // ===== кольцевая диаграмма =====
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const CX = 280, CY = 280;
+    const LABEL_R = 118, ARC_OUT = 250, ARC_IN = 152, OUTLINE_R = 268;
+    const ring = document.getElementById("ring");
+
+    // угол центра месяца m (0=Янв вверху, по часовой): смещение +15°, чтобы верх был между Дек и Янв
+    const monthAngle = m => m * 30 + 15;
+    function polar(r, angleDeg) {
+      const a = (angleDeg - 90) * Math.PI / 180; // 0° -> вверх
+      return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+    }
+    function arcPath(r, a0, a1) {
+      const [x0, y0] = polar(r, a0);
+      const [x1, y1] = polar(r, a1);
+      const large = (a1 - a0) > 180 ? 1 : 0;
+      return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    }
+    function make(tag, attrs) {
+      const el = document.createElementNS(SVGNS, tag);
+      for (const k in attrs) el.setAttribute(k, attrs[k]);
+      return el;
+    }
+
+    // внешняя окружность
+    ring.appendChild(make("circle", { cx: CX, cy: CY, r: OUTLINE_R, class: "ring__outline" }));
+    // выделяющий сектор (сначала, под всем)
+    const wedge = make("path", { class: "ring__wedge", d: "", opacity: "0" });
+    ring.appendChild(wedge);
+    // спицы по границам месяцев
+    for (let m = 0; m < 12; m++) {
+      const [x1, y1] = polar(ARC_IN - 26, m * 30);
+      const [x2, y2] = polar(OUTLINE_R, m * 30);
+      ring.appendChild(make("line", { x1, y1, x2, y2, class: "ring__spoke" }));
+    }
+    // дуги растений — концентрические, порядок по началу цветения (внешние = ранние)
+    const arcOrder = PLANTS.map((p, i) => ({ p, i }))
+      .sort((a, b) => a.p.start - b.p.start || (a.p.end - a.p.start) - (b.p.end - b.p.start));
+    const step = (ARC_OUT - ARC_IN) / (PLANTS.length - 1);
+    const arcEls = new Map();
+    arcOrder.forEach((item, k) => {
+      const r = ARC_OUT - k * step;
+      const a0 = item.p.start * 30 + 2;        // от начала сектора (+небольшой отступ)
+      const a1 = (item.p.end + 1) * 30 - 2;    // до конца сектора
+      const path = make("path", { d: arcPath(r, a0, a1), class: "ring__arc" });
+      ring.appendChild(path);
+      arcEls.set(item.i, path);
+    });
+    // подписи месяцев
+    const monthLabelEls = [];
+    for (let m = 0; m < 12; m++) {
+      const [x, y] = polar(LABEL_R, monthAngle(m));
+      const t = make("text", {
+        x, y, class: "ring__month" + (monthsWithData.includes(m) ? "" : " is-off"),
+        "text-anchor": "middle", "dominant-baseline": "central"
+      });
+      t.textContent = MONTHS[m];
+      if (monthsWithData.includes(m)) {
+        t.style.cursor = "pointer";
+        t.addEventListener("mouseenter", () => preview(m));
+        t.addEventListener("mouseleave", () => preview(null));
+        t.addEventListener("click", () => pin(m));
+      }
+      ring.appendChild(t);
+      monthLabelEls[m] = t;
+    }
+    // центр
+    const ct = make("text", { x: CX, y: CY - 6, class: "ring__center-title", "text-anchor": "middle" });
+    ct.textContent = "Цветение";
+    ring.appendChild(ct);
+    const cs = make("text", { x: CX, y: CY + 16, class: "ring__center-sub", "text-anchor": "middle" });
+    cs.textContent = "Хомутовская степь";
+    ring.appendChild(cs);
+
+    // ===== чипы месяцев =====
+    const chipsWrap = document.getElementById("monthChips");
+    const chipEls = [];
+    MONTHS.forEach((name, m) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "month-chip" + (monthsWithData.includes(m) ? "" : " is-off");
+      b.textContent = name;
+      if (monthsWithData.includes(m)) {
+        b.addEventListener("mouseenter", () => preview(m));
+        b.addEventListener("mouseleave", () => preview(null));
+        b.addEventListener("click", () => pin(m));
+      }
+      chipsWrap.appendChild(b);
+      chipEls[m] = b;
+    });
+
+    // ===== каталог карточек =====
+    const catalog = document.getElementById("catalog");
+    const cardEls = [];
+    const rangeLabel = p => p.start === p.end ? MONTHS[p.start] : MONTHS[p.start] + " – " + MONTHS[p.end];
+    PLANTS.forEach((p, i) => {
+      const card = document.createElement("article");
+      card.className = "plant" + (p.img ? " plant--clickable" : "");
+      const imgHtml = p.img
+        ? '<div class="plant__img"><img src="' + p.img + '" alt="' + p.name + ' — ботаническая иллюстрация" loading="lazy" /></div>'
+        : '<div class="plant__img plant__img--soon"><span class="plant__soon-label">иллюстрация скоро</span></div>';
+      const tagsHtml = p.tags.length
+        ? '<div class="plant__tags">' + p.tags.map(t => '<span class="tag ' + TAG_CLASS[t] + '">' + TAG_LABEL[t] + '</span>').join("") + '</div>'
+        : "";
+      const descHtml = p.desc ? '<p class="plant__desc">' + p.desc + '</p>' : "";
+      card.innerHTML = imgHtml +
+        '<div class="plant__footer">' +
+          '<p class="plant__name">' + p.name + '</p>' +
+          '<p class="plant__latin">(' + p.latin + ')</p>' +
+          tagsHtml +
+          '<p class="plant__months">цветёт: ' + rangeLabel(p) + '</p>' +
+          descHtml +
+        '</div>';
+      if (p.img) {
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", p.name + " — открыть большое фото");
+        card.addEventListener("click", () => openLightbox(plantLB(p)));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(plantLB(p)); }
+        });
+      }
+      catalog.appendChild(card);
+      cardEls[i] = card;
+    });
+
+    // ===== модалка с большим фото =====
+    const lb = document.getElementById("lightbox");
+    const lbPhoto = document.getElementById("lbPhoto");
+    const lbName = document.getElementById("lbName");
+    const lbLatin = document.getElementById("lbLatin");
+    const lbTags = document.getElementById("lbTags");
+    const lbMonths = document.getElementById("lbMonths");
+    const lbDesc = document.getElementById("lbDesc");
+    let lbLastFocus = null;
+
+    // o: { img, name, latin, desc, chips (HTML), meta (текст) }
+    function openLightbox(o) {
+      lbLastFocus = document.activeElement;
+      lbPhoto.className = "lightbox__photo" + (o.img ? "" : " lightbox__photo--soon");
+      lbPhoto.innerHTML = o.img
+        ? '<img src="' + o.img + '" alt="' + o.name + '" />'
+        : "иллюстрация скоро";
+      lbName.textContent = o.name;
+      lbLatin.textContent = "(" + o.latin + ")";
+      lbTags.innerHTML = o.chips || "";
+      lbMonths.textContent = o.meta || "";
+      lbDesc.textContent = o.desc || "";
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("lbClose").focus();
+    }
+    const plantChips = p => p.tags.map(t => '<span class="tag ' + TAG_CLASS[t] + '">' + TAG_LABEL[t] + '</span>').join("");
+    const plantLB = p => ({ img: p.img, name: p.name, latin: p.latin, desc: p.desc, chips: plantChips(p), meta: "Цветёт: " + rangeLabel(p) });
+    function closeLightbox() {
+      lb.hidden = true;
+      document.body.style.overflow = "";
+      if (lbLastFocus) lbLastFocus.focus();
+    }
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lb.querySelector("[data-close]").addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !lb.hidden) closeLightbox();
+    });
+
+    // ===== фильтр по группам =====
+    const filtersWrap = document.getElementById("groupFilters");
+    let group = null;
+    const GROUPS = [
+      { key: null, label: "Все" },
+      { key: "relict", label: "Реликты" },
+      { key: "endemic", label: "Эндемики" },
+      { key: "red", label: "Красная книга" }
+    ];
+    const filterEls = [];
+    GROUPS.forEach(g => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter-chip" + (g.key === null ? " is-active" : "");
+      b.textContent = g.label;
+      b.addEventListener("click", () => {
+        group = g.key;
+        filterEls.forEach(el => el.classList.toggle("is-active", el === b));
+        apply(pinned);
+      });
+      filtersWrap.appendChild(b);
+      filterEls.push(b);
+    });
+
+    // ===== фауна: каталог животных =====
+    // badge: "fed" — Красная книга РФ, "reg" — Красная книга (регионы), "guard" — под охраной
+    const ANIMALS = [
+      // насекомые
+      { g: "insect", badge: "fed", name: "Дыбка степная", latin: "Saga pedo", img: "images/animal-dybka.jpg",
+        desc: "Одно из крупнейших прямокрылых Европы (6–9 см). Ярко-зелёная, с очень длинными усиками, бескрылая. Активный хищник." },
+      { g: "insect", badge: "fed", name: "Шмель армянский", latin: "Bombus armeniacus", img: "images/animal-shmel.jpg",
+        desc: "Крупный шмель 18–25 мм с густым жёлто-чёрным опушением. Живёт на цветущих степных участках, собирает нектар и пыльцу." },
+      { g: "insect", badge: "fed", name: "Поликсена", latin: "Zerynthia polyxena", img: "images/animal-poliksena.jpg",
+        desc: "Дневная бабочка с размахом крыльев 45–55 мм. Светло-жёлтые крылья с чёрным рисунком и яркими красными пятнами на задних крыльях." },
+      { g: "insect", badge: "fed", name: "Мнемозина", latin: "Parnassius mnemosyne", img: "images/animal-mnemozina.jpg",
+        desc: "Крупная бабочка с полупрозрачными белыми крыльями и тонкими чёрными жилками. Размах 50–70 мм, полёт медленный и плавный." },
+      { g: "insect", badge: "fed", name: "Красотел пахучий", latin: "Calosoma sycophanta", img: "images/animal-krasotel.jpg",
+        desc: "Крупный жук 20–35 мм с блестящими зелёными или бронзово-зелёными надкрыльями. Быстрый и активный хищник." },
+      { g: "insect", badge: "fed", name: "Пчела-плотник фиолетовая", latin: "Xylocopa violacea", img: "images/animal-pchela-plotnik.jpg",
+        desc: "Одна из самых крупных пчёл Европы (20–30 мм). Тело чёрное с металлическим блеском, крылья с тёмно-фиолетовым оттенком." },
+      { g: "insect", badge: "fed", name: "Большой дубовый усач", latin: "Cerambyx cerdo", img: "images/animal-usach.jpg",
+        desc: "Один из крупнейших усачей Европы (25–55 мм). Тёмно-бурый, у самцов усы длиннее тела. Личинки развиваются в древесине старых дубов." },
+      // пресмыкающиеся
+      { g: "reptile", badge: "fed", name: "Степная гадюка", latin: "Vipera renardi", img: "images/animal-gadyuka.jpg",
+        desc: "Главная змея целинных степей и один из символов степной фауны. Регулирует численность грызунов и крупных насекомых." },
+      { g: "reptile", badge: "reg", name: "Желтобрюхий полоз", latin: "Dolichophis caspius", img: "images/animal-poloz.jpg",
+        desc: "Самая крупная змея степной зоны Европы. Живёт на сухих открытых участках, уничтожает мышевидных грызунов." },
+      { g: "reptile", badge: "reg", name: "Медянка обыкновенная", latin: "Coronella austriaca", img: "images/animal-medyanka.jpg",
+        desc: "Редкая неядовитая змея хорошо сохранившихся местообитаний. Питается ящерицами и мелкими позвоночными." },
+      { g: "reptile", badge: "reg", name: "Европейская болотная черепаха", latin: "Emys orbicularis", img: "images/animal-cherepaha.jpg",
+        desc: "Обитает в пойменных водоёмах и балках у степи. Поддерживает экологическое равновесие водных экосистем." },
+      // птицы (obs — месяцы, когда можно увидеть, 0=Янв)
+      { g: "bird", badge: "fed", name: "Дрофа", latin: "Otis tarda", img: "images/animal-drofa.jpg", obs: [2, 9],
+        desc: "Крупнейшая степная птица Европы (до 16 кг, размах до 260 см). Гнездится прямо на земле. «Хранитель древней степи» — индикатор сохранности целины." },
+      { g: "bird", badge: "fed", name: "Стрепет", latin: "Tetrax tetrax", img: "images/animal-strepet.jpg", obs: [3, 9],
+        desc: "Небольшая родственница дрофы (40–45 см). Песочно-бурая окраска маскирует её в ковыле. «Индикатор настоящей степи»." },
+      { g: "bird", badge: "fed", name: "Степной орёл", latin: "Aquila nipalensis", img: "images/animal-oryol.jpg", obs: [3, 8],
+        desc: "Большой тёмно-бурый орёл (размах ~2,2 м). Главный хищник открытых степей, контролирует численность грызунов. «Вершина пищевой цепи степи»." },
+      { g: "bird", badge: "guard", name: "Журавль-красавка", latin: "Anthropoides virgo", img: "images/animal-krasavka.jpg", obs: [3, 9],
+        desc: "Самый маленький журавль мира. Серое тело, чёрная голова, длинные белые перья по бокам головы. «Символ свободы степных горизонтов»." },
+      { g: "bird", badge: "guard", name: "Кобчик", latin: "Falco vespertinus", img: "images/animal-kobchik.jpg", obs: [4, 8],
+        desc: "Небольшой изящный сокол; самец сизо-серый с красными лапами. Живёт колониями, уничтожает насекомых и мышевидных грызунов." },
+      { g: "bird", badge: "guard", name: "Луговой лунь", latin: "Circus pygargus", img: "images/animal-lun.jpg", obs: [3, 8],
+        desc: "Стройный хищник с длинными крыльями, летает низко над травой. Регулирует численность полёвок и насекомых. «Страж травяного моря»." },
+      { g: "bird", badge: "fed", name: "Черноголовый хохотун", latin: "Ichthyaetus ichthyaetus", img: "images/animal-hohotun.jpg", obs: [3, 8],
+        desc: "Крупная чайка (размах 140–170 см) с бархатисто-чёрной головой в брачном наряде и жёлтым клювом. «Связующее звено степи и Азовского моря»." },
+      // млекопитающие
+      { g: "mammal", badge: "fed", name: "Перевязка", latin: "Vormela peregusna", img: "images/animal-perevyazka.jpg",
+        desc: "Небольшой пёстрый хищник 30–38 см с чёрной «маской» на морде. Один из самых редких хищников степи; ест грызунов, ящериц и насекомых." },
+      { g: "mammal", badge: "reg", name: "Степной хорёк", latin: "Mustela eversmanii", img: "images/animal-horyok.jpg",
+        desc: "Крупный представитель куньих 35–55 см со светло-жёлтой шерстью и тёмной маской. Питается сусликами, хомяками и другими грызунами." },
+      { g: "mammal", badge: "fed", name: "Гигантская вечерница", latin: "Nyctalus lasiopterus", img: "images/animal-vechernitsa.jpg",
+        desc: "Самая крупная летучая мышь Европы (размах до 45 см). Охотится в сумерках и ночью на крупных насекомых, чувствительна к потере мест обитания." },
+      { g: "mammal", badge: "fed", name: "Обыкновенный длиннокрыл", latin: "Miniopterus schreibersii", img: "images/animal-dlinnokryl.jpg",
+        desc: "Небольшая летучая мышь с длинными узкими крыльями для быстрого полёта. Образует крупные колонии в пещерах, питается ночными насекомыми." },
+      { g: "mammal", badge: "fed", name: "Большой подковонос", latin: "Rhinolophus ferrumequinum", img: "images/animal-podkovonos.jpg",
+        desc: "Крупная летучая мышь с подковообразным выростом вокруг носа для эхолокации. Питается ночными насекомыми." },
+      { g: "mammal", badge: "fed", name: "Остроухая ночница", latin: "Myotis blythii", img: "images/animal-nochnitsa.jpg",
+        desc: "Летучая мышь средних размеров с длинными заострёнными ушами. Добывает крупных насекомых на открытых степных пространствах." },
+      { g: "mammal", badge: "guard", name: "Байбак", latin: "Marmota bobak", img: "images/animal-baybak.jpg",
+        desc: "Крупный степной сурок 50–70 см. Живёт колониями в глубоких норах, впадает в спячку. Исторический символ Хомутовской степи." }
+    ];
+    const BADGE = {
+      fed:   { cls: "tag--red",   label: "Красная книга РФ" },
+      reg:   { cls: "tag--red",   label: "Красная книга" },
+      guard: { cls: "tag--guard", label: "Под охраной" }
+    };
+    const GROUP_LABEL = { insect: "Насекомое", reptile: "Пресмыкающееся", bird: "Птица", mammal: "Млекопитающее" };
+    const animalChips = a => '<span class="tag ' + BADGE[a.badge].cls + '">' + BADGE[a.badge].label + '</span>';
+
+    const fauna = document.getElementById("fauna");
+    const faunaCards = [];
+    ANIMALS.forEach((a, i) => {
+      const card = document.createElement("article");
+      card.className = "plant plant--clickable";
+      card.dataset.g = a.g;
+      card.innerHTML =
+        '<div class="plant__img"><img src="' + a.img + '" alt="' + a.name + '" loading="lazy" /></div>' +
+        '<div class="plant__footer">' +
+          '<p class="plant__name">' + a.name + '</p>' +
+          '<p class="plant__latin">(' + a.latin + ')</p>' +
+          '<div class="plant__tags">' + animalChips(a) + '</div>' +
+          '<p class="plant__desc">' + a.desc + '</p>' +
+        '</div>';
+      const lbData = { img: a.img, name: a.name, latin: a.latin, desc: a.desc, chips: animalChips(a), meta: GROUP_LABEL[a.g] };
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", a.name + " — открыть большое фото");
+      card.addEventListener("click", () => openLightbox(lbData));
+      card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(lbData); } });
+      fauna.appendChild(card);
+      faunaCards[i] = card;
+    });
+
+    // общий пересчёт подсветки карточек: учитывает и группу, и месяц кольца птиц
+    let faunaGroup = null;
+    let birdMonth = null; // выбранный месяц в календаре наблюдений (0=Янв) или null
+    function faunaRefresh() {
+      ANIMALS.forEach((a, i) => {
+        const groupOK = faunaGroup == null || a.g === faunaGroup;
+        const monthOK = birdMonth == null || (a.obs && birdMonth >= a.obs[0] && birdMonth <= a.obs[1]);
+        faunaCards[i].classList.toggle("is-dim", !(groupOK && monthOK));
+      });
+    }
+
+    // фильтр по группам фауны
+    const faunaFiltersWrap = document.getElementById("faunaFilters");
+    const FAUNA_GROUPS = [
+      { key: null, label: "Все" },
+      { key: "insect", label: "Насекомые" },
+      { key: "reptile", label: "Пресмыкающиеся" },
+      { key: "bird", label: "Птицы" },
+      { key: "mammal", label: "Млекопитающие" }
+    ];
+    const faunaFilterEls = [];
+    FAUNA_GROUPS.forEach(g => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter-chip" + (g.key === null ? " is-active" : "");
+      b.textContent = g.label;
+      b.addEventListener("click", () => {
+        faunaGroup = g.key;
+        faunaFilterEls.forEach(el => el.classList.toggle("is-active", el === b));
+        faunaRefresh();
+      });
+      faunaFiltersWrap.appendChild(b);
+      faunaFilterEls.push(b);
+    });
+
+    // ===== подсветка по месяцу =====
+    let pinned = null;
+    function apply(month) {
+      const groupOK = p => group == null || p.tags.includes(group);
+      // дуги
+      PLANTS.forEach((p, i) => {
+        const arc = arcEls.get(i);
+        arc.classList.remove("is-hit", "is-mute");
+        if (month != null) {
+          if (blooms(p, month) && groupOK(p)) arc.classList.add("is-hit");
+          else arc.classList.add("is-mute");
+        } else if (group != null && !groupOK(p)) {
+          arc.classList.add("is-mute");
+        }
+      });
+      // карточки
+      let count = 0;
+      const anyFilter = month != null || group != null;
+      PLANTS.forEach((p, i) => {
+        const hit = (month == null || blooms(p, month)) && groupOK(p);
+        cardEls[i].classList.toggle("is-dim", anyFilter && !hit);
+        if (anyFilter && hit) count++;
+      });
+      // подписи и чипы
+      monthLabelEls.forEach((el, m) => el.classList.toggle("is-active", m === month));
+      chipEls.forEach((el, m) => el.classList.toggle("is-active", m === month));
+      // сектор
+      if (month != null) {
+        const [x1, y1] = polar(ARC_IN - 26, month * 30);
+        const [x2, y2] = polar(OUTLINE_R, month * 30);
+        const [x3, y3] = polar(OUTLINE_R, (month + 1) * 30);
+        const [x4, y4] = polar(ARC_IN - 26, (month + 1) * 30);
+        const ri = ARC_IN - 26;
+        wedge.setAttribute("d",
+          `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} ` +
+          `A ${OUTLINE_R} ${OUTLINE_R} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)} ` +
+          `L ${x4.toFixed(1)} ${y4.toFixed(1)} A ${ri} ${ri} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`);
+        wedge.setAttribute("opacity", "1");
+      } else {
+        wedge.setAttribute("opacity", "0");
+      }
+      // статус
+      const status = document.getElementById("calStatus");
+      const GNAME = { relict: "реликтовых", endemic: "эндемичных", red: "краснокнижных" };
+      if (month != null && group != null) {
+        status.innerHTML = "В <b>" + fullMonth(month) + "</b> цветёт " + count + " " + GNAME[group] + " " + plural(count) + ".";
+      } else if (month != null) {
+        status.innerHTML = "В <b>" + fullMonth(month) + "</b> цветёт " + count + " " + plural(count) + ".";
+      } else if (group != null) {
+        status.innerHTML = "В группе — " + count + " " + plural(count) + ". Наведите на месяц, чтобы увидеть время цветения.";
+      } else {
+        status.innerHTML = "Наведите на месяц, чтобы увидеть, какие растения цветут.";
+      }
+    }
+    function fullMonth(m) {
+      return ["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"][m];
+    }
+    function plural(n) {
+      const n10 = n % 10, n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return "вид";
+      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return "вида";
+      return "видов";
+    }
+    function preview(m) { if (pinned == null) apply(m); }
+    function pin(m) {
+      pinned = (pinned === m) ? null : m;
+      apply(pinned);
+    }
+    apply(null);
+
+    // ===== викторина (переиспользуемый движок) =====
+    const shuffle = arr => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    };
+    const STICKER_URL = "https://max.ru/stickerset/27PhA5r60drr-VUG5GVtoHLxQW6azPq8sJKnlPCloqY";
+
+    const PLANT_QUESTIONS = [
+      { type: "choice",
+        q: "Это растение образует «волны» в степи, его пушистые колосья колышутся на ветру.",
+        options: ["Вероника азовская", "Ковыль азовский", "Эфедра двуколосковая", "Паронихия головчатая"],
+        correct: 1,
+        note: "Верно! «Волны» степи — это ковыль: его серебристые колосья колышутся на ветру.",
+        wrongNote: "«Волны» степи образует ковыль азовский — его серебристые колосья колышутся на ветру." },
+      { type: "choice",
+        q: "Ярко-красный цветок, похожий на огонь в траве, цветёт весной:",
+        options: ["Пион тонколистный", "Вероника азовская", "Катран татарский", "Ковыль шершавый"],
+        correct: 0,
+        note: "Верно! «Степной огонёк» — пион тонколистный.",
+        wrongNote: "Это пион тонколистный: весной он вспыхивает алым по всей степи." },
+      { type: "choice",
+        q: "Что называют эндемиком?",
+        options: ["Растения, выращенные человеком", "Растения, встречающиеся только на определённой территории", "Все лекарственные растения", "Особо охраняемые растения"],
+        correct: 1,
+        note: "Верно! Эндемик растёт только в одном месте и больше нигде в мире.",
+        wrongNote: "Эндемик — вид, который встречается только на определённой территории и нигде больше." },
+      { type: "choice",
+        q: "Что такое реликтовые растения?",
+        options: ["Комнатные растения", "Молодые виды растений", "Растения, сохранившиеся с древних геологических эпох", "Новые гибридные растения"],
+        correct: 2,
+        note: "Верно! Реликты — «живые ископаемые» из далёкого прошлого.",
+        wrongNote: "Реликты — растения, сохранившиеся с древних геологических эпох." },
+      { type: "choice",
+        q: "Какое растение называют символом степи?",
+        options: ["Берёза", "Ковыль", "Ландыш", "Тёрн"],
+        correct: 1,
+        note: "Верно! Символ степи — ковыль.",
+        wrongNote: "Символ степи — ковыль." },
+      { type: "choice",
+        q: "Какое из растений — эндемик Хомутовской степи?",
+        options: ["Вероника азовская", "Одуванчик лекарственный", "Подорожник большой", "Ирис карликовый"],
+        correct: 0,
+        note: "Верно! Вероника азовская — эндемик здешних степей.",
+        wrongNote: "Эндемик здесь — вероника азовская; остальные растут повсюду." },
+      { type: "choice",
+        q: "Как называется дикий тюльпан, растущий в Хомутовской степи?",
+        options: ["Тюльпан Биберштейна", "Тюльпан садовый", "Тюльпан Шренка", "Тюльпан лесной"],
+        correct: 2,
+        note: "Верно! Это тюльпан Шренка.",
+        wrongNote: "Дикий тюльпан степи — тюльпан Шренка." },
+      { type: "choice",
+        q: "Почему исчезают многие степные растения?",
+        options: ["Из-за распашки степей, пожаров и хозяйственной деятельности человека", "Из-за большого количества осадков", "Из-за сильных морозов", "Из-за недостатка минералов в почве"],
+        correct: 0,
+        note: "Верно! Главная причина — распашка, пожары и деятельность человека.",
+        wrongNote: "Главная причина — распашка степей, пожары и хозяйственная деятельность человека." },
+      { type: "choice",
+        q: "Верно или нет: эндемики встречаются во всём мире.",
+        options: ["Верно", "Неверно"],
+        correct: 1,
+        note: "Верно! Эндемики растут только в одном месте, а не по всему миру.",
+        wrongNote: "Неверно: эндемик встречается только в одном месте, а не во всём мире." },
+      { type: "choice",
+        q: "Верно или нет: пион тонколистный занесён в Красную книгу.",
+        options: ["Верно", "Неверно"],
+        correct: 0,
+        note: "Верно! Пион тонколистный — краснокнижный вид.",
+        wrongNote: "На самом деле да: пион тонколистный занесён в Красную книгу." },
+      { type: "choice",
+        q: "Верно или нет: Хомутовская степь — охраняемая природная территория.",
+        options: ["Верно", "Неверно"],
+        correct: 0,
+        note: "Верно! Это заповедник — особо охраняемая территория.",
+        wrongNote: "На самом деле да: это заповедник, охраняемая территория." },
+      { type: "choice",
+        q: "Верно или нет: эфедра двуколосковая — древнее реликтовое растение.",
+        options: ["Верно", "Неверно"],
+        correct: 0,
+        note: "Верно! Эфедра — реликт из далёкого прошлого.",
+        wrongNote: "На самом деле да: эфедра двуколосковая — реликтовое растение." },
+      { type: "choice",
+        q: "Верно или нет: тюльпан Шренка можно свободно срывать в природе.",
+        options: ["Верно", "Неверно"],
+        correct: 1,
+        note: "Верно! Рвать его нельзя — он под охраной.",
+        wrongNote: "Неверно: тюльпан Шренка под охраной, срывать его нельзя." },
+      { type: "match",
+        q: "Соотнесите русское и латинское название растения.",
+        pairs: [
+          ["Вероника азовская", "Veronica azovica"],
+          ["Катран татарский", "Crambe tataria"],
+          ["Пион тонколистный", "Paeonia tenuifolia"],
+          ["Ковыль азовский", "Stipa azovica"],
+          ["Эфедра двуколосковая", "Ephedra distachya"]
+        ],
+        note: "Отлично! Все пары названы верно.",
+        wrongNote: "Не все пары совпали — правильные латинские названия подсвечены." }
+    ];
+
+    const ANIMAL_QUESTIONS = [
+      { type: "choice", q: "Какая птица считается символом целинной степи?",
+        options: ["Журавль-красавка", "Дрофа", "Черноголовый хохотун", "Кобчик"], correct: 1,
+        note: "Верно! Дрофа — символ целинной степи и её крупнейшая птица.",
+        wrongNote: "Символ целинной степи — дрофа." },
+      { type: "choice", q: "Какая из этих птиц — самый крупный хищник степного неба?",
+        options: ["Кобчик", "Балобан", "Степной орёл", "Стрепет"], correct: 2,
+        note: "Верно! Степной орёл — главный хищник степного неба.",
+        wrongNote: "Крупнейший хищник степного неба — степной орёл." },
+      { type: "choice", q: "Какая птица известна красивыми брачными танцами?",
+        options: ["Стрепет", "Журавль-красавка", "Дрофа", "Черноголовый хохотун"], correct: 1,
+        note: "Верно! Журавль-красавка танцует парами — это его весенний ритуал.",
+        wrongNote: "Брачные танцы устраивает журавль-красавка." },
+      { type: "choice", q: "Кто из этих насекомых — важный опылитель степных растений?",
+        options: ["Большой дубовый усач", "Шмель армянский", "Красотел пахучий", "Дыбка степная"], correct: 1,
+        note: "Верно! Шмель армянский — важный опылитель степи.",
+        wrongNote: "Главный опылитель здесь — шмель армянский; остальные хищники или древоеды." },
+      { type: "choice", q: "Какое животное называют символом Хомутовской степи?",
+        options: ["Степной хорёк", "Байбак", "Перевязка", "Гигантская вечерница"], correct: 1,
+        note: "Верно! Байбак — исторический символ Хомутовской степи.",
+        wrongNote: "Символ Хомутовской степи — байбак." },
+      { type: "choice", q: "Какая змея занесена в Красную книгу и обитает в степях?",
+        options: ["Уж обыкновенный", "Степная гадюка", "Полоз узорчатый", "Медянка"], correct: 1,
+        note: "Верно! Степная гадюка — краснокнижная змея целинных степей.",
+        wrongNote: "Краснокнижная змея степей — степная гадюка." },
+      { type: "choice", q: "Почему редкие животные Хомутовской степи нуждаются в охране?",
+        options: ["Они опасны для человека", "Они мешают сельскому хозяйству", "Они — важная часть экосистемы, и многие под угрозой исчезновения", "Они живут только в зоопарках"], correct: 2,
+        note: "Верно! Они — важная часть экосистемы, и многие под угрозой исчезновения.",
+        wrongNote: "Их берегут потому, что они — важная часть экосистемы, и многие под угрозой исчезновения." },
+      { type: "choice", q: "Кто лишний? Найди животное из другой группы.",
+        options: ["Дрофа", "Журавль-красавка", "Степной орёл", "Перевязка"], correct: 3,
+        note: "Верно! Перевязка — млекопитающее, а остальные — птицы.",
+        wrongNote: "Лишняя — перевязка: это млекопитающее, остальные птицы." },
+      { type: "choice", q: "Кто лишний? Найди животное из другой группы.",
+        options: ["Поликсена", "Дыбка степная", "Шмель армянский", "Степная гадюка"], correct: 3,
+        note: "Верно! Степная гадюка — пресмыкающееся, а остальные — насекомые.",
+        wrongNote: "Лишняя — степная гадюка: это пресмыкающееся, остальные насекомые." },
+      { type: "choice", q: "Кто лишний? Найди животное из другой группы.",
+        options: ["Байбак", "Перевязка", "Степной хорёк", "Кобчик"], correct: 3,
+        note: "Верно! Кобчик — птица, а остальные — млекопитающие.",
+        wrongNote: "Лишний — кобчик: это птица, остальные млекопитающие." },
+      { type: "choice", q: "Правда или ложь: байбак — символ Хомутовской степи.",
+        options: ["Правда", "Ложь"], correct: 0,
+        note: "Верно! Байбак — символ Хомутовской степи.",
+        wrongNote: "Это правда: байбак — символ Хомутовской степи." },
+      { type: "choice", q: "Правда или ложь: шмель армянский — крупный опылитель.",
+        options: ["Правда", "Ложь"], correct: 0,
+        note: "Верно! Шмель армянский — крупный опылитель степи.",
+        wrongNote: "Это правда: шмель армянский — крупный опылитель." },
+      { type: "choice", q: "Правда или ложь: дрофа — самая маленькая птица степи.",
+        options: ["Правда", "Ложь"], correct: 1,
+        note: "Верно! Дрофа — наоборот, крупнейшая степная птица Европы.",
+        wrongNote: "Ложь: дрофа — крупнейшая степная птица, а не самая маленькая." },
+      { type: "choice", q: "Правда или ложь: степная гадюка — неядовитая змея.",
+        options: ["Правда", "Ложь"], correct: 1,
+        note: "Верно! Степная гадюка ядовита, хотя человека избегает.",
+        wrongNote: "Ложь: степная гадюка ядовита (но для человека неагрессивна)." },
+      { type: "choice", q: "Правда или ложь: поликсена относится к дневным бабочкам.",
+        options: ["Правда", "Ложь"], correct: 0,
+        note: "Верно! Поликсена — дневная бабочка.",
+        wrongNote: "Это правда: поликсена — дневная бабочка." },
+      { type: "choice", q: "Правда или ложь: перевязка питается только растениями.",
+        options: ["Правда", "Ложь"], correct: 1,
+        note: "Верно! Перевязка — хищник: ест грызунов, ящериц и насекомых.",
+        wrongNote: "Ложь: перевязка — хищник, а не растительнояд." },
+      { type: "match", q: "Соотнесите животное и его группу.",
+        pairs: [
+          ["Дрофа", "Птицы"],
+          ["Перевязка", "Млекопитающие"],
+          ["Поликсена", "Насекомые"],
+          ["Степная гадюка", "Пресмыкающиеся"],
+          ["Байбак", "Млекопитающие"],
+          ["Шмель армянский", "Насекомые"],
+          ["Журавль-красавка", "Птицы"]
+        ],
+        note: "Отлично! Все животные распределены по группам верно.",
+        wrongNote: "Не все совпало — правильные группы подсвечены." },
+      { type: "match", q: "Соотнесите животное и его роль в природе.",
+        pairs: [
+          ["Шмель армянский", "Опыляет растения"],
+          ["Перевязка", "Регулирует численность грызунов"],
+          ["Степной орёл", "Вершина пищевой цепи"],
+          ["Дыбка степная", "Хищник среди насекомых"],
+          ["Байбак", "Роет норы, улучшает почву"],
+          ["Гигантская вечерница", "Уничтожает ночных насекомых"],
+          ["Европейская болотная черепаха", "Поддерживает баланс водных экосистем"]
+        ],
+        note: "Отлично! Все роли определены верно.",
+        wrongNote: "Не все совпало — правильные роли подсвечены." }
+    ];
+
+    // переиспользуемый движок викторины: работает внутри переданного контейнера
+    function initQuiz(root, QUESTIONS, qrImg) {
+      const progressEl = root.querySelector(".quiz__progress");
+      const questionEl = root.querySelector(".quiz__question");
+      const optionsEl = root.querySelector(".quiz__options");
+      const noteEl = root.querySelector(".quiz__note");
+      const nextBtn = root.querySelector(".quiz__next");
+      let current = 0, score = 0;
+
+      function renderQuestion() {
+        const item = QUESTIONS[current];
+        progressEl.textContent = "Вопрос " + (current + 1) + " из " + QUESTIONS.length;
+        questionEl.textContent = item.q;
+        noteEl.textContent = "";
+        nextBtn.hidden = true;
+        optionsEl.innerHTML = "";
+        if (item.type === "match") renderMatch(item);
+        else renderChoice(item);
+      }
+
+      function renderChoice(item) {
+        item.options.forEach((text, i) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz__option";
+          btn.type = "button";
+          btn.textContent = text;
+          btn.addEventListener("click", () => answerChoice(i, btn));
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      function answerChoice(i, btn) {
+        const item = QUESTIONS[current];
+        const buttons = optionsEl.querySelectorAll(".quiz__option");
+        buttons.forEach(b => (b.disabled = true));
+        buttons[item.correct].classList.add("quiz__option--correct");
+        if (i === item.correct) { score++; noteEl.textContent = item.note; }
+        else { btn.classList.add("quiz__option--wrong"); noteEl.textContent = item.wrongNote; }
+        finishStep();
+      }
+
+      function renderMatch(item) {
+        const wrap = document.createElement("div");
+        wrap.className = "quiz__match";
+        const opts = shuffle([...new Set(item.pairs.map(p => p[1]))]);
+        const selects = [];
+        item.pairs.forEach(pair => {
+          const row = document.createElement("div");
+          row.className = "quiz__match-row";
+          const name = document.createElement("span");
+          name.className = "quiz__match-name";
+          name.textContent = pair[0];
+          const arrow = document.createElement("span");
+          arrow.className = "quiz__match-arrow";
+          arrow.textContent = "→";
+          const sel = document.createElement("select");
+          sel.className = "quiz__match-select";
+          sel.innerHTML = '<option value="">— выберите —</option>' +
+            opts.map(l => '<option value="' + l + '">' + l + '</option>').join("");
+          row.append(name, arrow, sel);
+          wrap.appendChild(row);
+          selects.push({ sel, correct: pair[1] });
+        });
+        const checkBtn = document.createElement("button");
+        checkBtn.className = "quiz__next";
+        checkBtn.type = "button";
+        checkBtn.textContent = "Проверить";
+        checkBtn.style.marginTop = "20px";
+        checkBtn.addEventListener("click", () => {
+          if (selects.some(s => !s.sel.value)) { noteEl.textContent = "Выберите вариант для каждой строки."; return; }
+          let allOk = true;
+          selects.forEach(s => {
+            s.sel.disabled = true;
+            if (s.sel.value === s.correct) s.sel.classList.add("is-correct");
+            else { s.sel.classList.add("is-wrong"); s.sel.value = s.correct; allOk = false; }
+          });
+          checkBtn.remove();
+          if (allOk) { score++; noteEl.textContent = item.note; }
+          else noteEl.textContent = item.wrongNote;
+          finishStep();
+        });
+        optionsEl.append(wrap, checkBtn);
+      }
+
+      function finishStep() {
+        nextBtn.hidden = false;
+        nextBtn.textContent = current === QUESTIONS.length - 1 ? "Показать результат" : "Дальше";
+      }
+
+      function renderResult() {
+        progressEl.textContent = "Результат";
+        questionEl.textContent = "";
+        optionsEl.innerHTML = "";
+        noteEl.textContent = "";
+        nextBtn.hidden = true;
+        let verdict;
+        if (score === QUESTIONS.length) verdict = "Отлично! Ты настоящий знаток степи.";
+        else if (score >= QUESTIONS.length - 2) verdict = "Хороший результат — степь тебе почти как дом!";
+        else verdict = "Здорово, что попробовал(а)! Загляни в разделы выше — и попробуй ещё раз.";
+
+        // стикеры получают все, кто прошёл викторину
+        const reward =
+          '<div class="quiz__reward">' +
+            '<img class="quiz__reward-qr" src="' + qrImg + '" alt="QR-код на стикеры в МАКС" />' +
+            '<div class="quiz__reward-body">' +
+              '<p class="quiz__reward-title">Твоя награда — стикеры!</p>' +
+              '<p class="quiz__reward-text">Спасибо, что прошёл(ла) викторину! Забирай фирменный стикерпак «Открываю родное Приазовье» в мессенджере МАКС — наведи камеру на QR или нажми кнопку.</p>' +
+              '<a class="quiz__reward-btn" href="' + STICKER_URL + '" target="_blank" rel="noopener">Открыть стикеры в МАКС →</a>' +
+            '</div>' +
+          '</div>';
+
+        const result = document.createElement("div");
+        result.className = "quiz__result";
+        result.innerHTML =
+          '<p class="quiz__score">' + score + " / " + QUESTIONS.length + "</p>" +
+          '<p class="quiz__verdict">' + verdict + "</p>" +
+          reward +
+          '<button class="quiz__next quiz__restart" style="margin-top:22px">Пройти ещё раз</button>';
+        optionsEl.appendChild(result);
+        result.querySelector(".quiz__restart").addEventListener("click", () => {
+          current = 0; score = 0; renderQuestion();
+        });
+      }
+
+      nextBtn.addEventListener("click", () => {
+        current++;
+        if (current < QUESTIONS.length) renderQuestion();
+        else renderResult();
+      });
+
+      renderQuestion();
+    }
+
+    const plantQuizEl = document.getElementById("plantQuiz");
+    if (plantQuizEl) initQuiz(plantQuizEl, PLANT_QUESTIONS, "images/max-stickers-qr.png");
+    const animalQuizEl = document.getElementById("animalQuiz");
+    if (animalQuizEl) initQuiz(animalQuizEl, ANIMAL_QUESTIONS, "images/max-stickers-animals-qr.png");
+
+    // ===== кольцо наблюдений за птицами (когда можно увидеть) =====
+    (function () {
+      // птицы берём из каталога фауны (у них задан obs — месяцы наблюдения)
+      const BIRDS = ANIMALS.map((a, ai) => ({ name: a.name, s: a.obs && a.obs[0], e: a.obs && a.obs[1], ai }))
+        .filter(b => b.s != null);
+      const ring = document.getElementById("birdRing");
+      if (!ring) return;
+      const withData = [...new Set(BIRDS.flatMap(b => { const a = []; for (let m = b.s; m <= b.e; m++) a.push(m); return a; }))];
+      const seen = (b, m) => m >= b.s && m <= b.e;
+
+      ring.appendChild(make("circle", { cx: CX, cy: CY, r: OUTLINE_R, class: "ring__outline" }));
+      const wedge = make("path", { class: "ring__wedge", d: "", opacity: "0" });
+      ring.appendChild(wedge);
+      for (let m = 0; m < 12; m++) {
+        const [x1, y1] = polar(ARC_IN - 26, m * 30);
+        const [x2, y2] = polar(OUTLINE_R, m * 30);
+        ring.appendChild(make("line", { x1, y1, x2, y2, class: "ring__spoke" }));
+      }
+      const order = BIRDS.map((b, i) => ({ b, i })).sort((a, c) => a.b.s - c.b.s || (a.b.e - a.b.s) - (c.b.e - c.b.s));
+      const stepR = (ARC_OUT - ARC_IN) / (BIRDS.length - 1);
+      const arcEls = new Map();
+      order.forEach((it, k) => {
+        const r = ARC_OUT - k * stepR;
+        const p = make("path", { d: arcPath(r, it.b.s * 30 + 2, (it.b.e + 1) * 30 - 2), class: "ring__arc" });
+        ring.appendChild(p);
+        arcEls.set(it.i, p);
+      });
+      const labelEls = [];
+      for (let m = 0; m < 12; m++) {
+        const [x, y] = polar(LABEL_R, monthAngle(m));
+        const t = make("text", { x, y, class: "ring__month" + (withData.includes(m) ? "" : " is-off"), "text-anchor": "middle", "dominant-baseline": "central" });
+        t.textContent = MONTHS[m];
+        if (withData.includes(m)) {
+          t.style.cursor = "pointer";
+          t.addEventListener("mouseenter", () => preview(m));
+          t.addEventListener("mouseleave", () => preview(null));
+          t.addEventListener("click", () => pin(m));
+        }
+        ring.appendChild(t);
+        labelEls[m] = t;
+      }
+      const ct = make("text", { x: CX, y: CY - 6, class: "ring__center-title", "text-anchor": "middle" });
+      ct.textContent = "Наблюдения";
+      ring.appendChild(ct);
+      const cs = make("text", { x: CX, y: CY + 16, class: "ring__center-sub", "text-anchor": "middle" });
+      cs.textContent = "птицы степи";
+      ring.appendChild(cs);
+
+      const chipsWrap = document.getElementById("birdMonthChips");
+      const chipEls = [];
+      MONTHS.forEach((nm, m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "month-chip" + (withData.includes(m) ? "" : " is-off");
+        b.textContent = nm;
+        if (withData.includes(m)) {
+          b.addEventListener("mouseenter", () => preview(m));
+          b.addEventListener("mouseleave", () => preview(null));
+          b.addEventListener("click", () => pin(m));
+        }
+        chipsWrap.appendChild(b);
+        chipEls[m] = b;
+      });
+
+      const status = document.getElementById("birdCalStatus");
+      let pinned = null;
+      function apply(month) {
+        BIRDS.forEach((b, i) => {
+          const a = arcEls.get(i);
+          a.classList.remove("is-hit", "is-mute");
+          if (month != null) a.classList.add(seen(b, month) ? "is-hit" : "is-mute");
+        });
+        labelEls.forEach((el, m) => el.classList.toggle("is-active", m === month));
+        chipEls.forEach((el, m) => el.classList.toggle("is-active", m === month));
+        // подсветка карточек в каталоге относительно выбранного месяца
+        birdMonth = month;
+        faunaRefresh();
+        if (month != null) {
+          const [x1, y1] = polar(ARC_IN - 26, month * 30);
+          const [x2, y2] = polar(OUTLINE_R, month * 30);
+          const [x3, y3] = polar(OUTLINE_R, (month + 1) * 30);
+          const [x4, y4] = polar(ARC_IN - 26, (month + 1) * 30);
+          const ri = ARC_IN - 26;
+          wedge.setAttribute("d",
+            `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} ` +
+            `A ${OUTLINE_R} ${OUTLINE_R} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)} ` +
+            `L ${x4.toFixed(1)} ${y4.toFixed(1)} A ${ri} ${ri} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`);
+          wedge.setAttribute("opacity", "1");
+          const n = BIRDS.filter(b => seen(b, month)).length;
+          status.innerHTML = "В <b>" + fullMonth(month) + "</b> можно встретить " + n + " " + plural(n) + " птиц.";
+        } else {
+          wedge.setAttribute("opacity", "0");
+          status.innerHTML = "Наведите на месяц, чтобы увидеть, каких птиц можно встретить.";
+        }
+      }
+      function preview(m) { if (pinned == null) apply(m); }
+      function pin(m) { pinned = (pinned === m) ? null : m; apply(pinned); }
+      apply(null);
+    })();
+
+    // ===== игра «Тотемное животное» =====
+    (function () {
+      const form = document.getElementById("totemForm");
+      if (!form) return;
+      const daySel = document.getElementById("totemDay");
+      const monSel = document.getElementById("totemMonth");
+      const result = document.getElementById("totemResult");
+      const MONTHS_FULL = ["Января","Февраля","Марта","Апреля","Мая","Июня","Июля","Августа","Сентября","Октября","Ноября","Декабря"];
+      for (let d = 1; d <= 31; d++) { const o = document.createElement("option"); o.value = d; o.textContent = d; daySel.appendChild(o); }
+      MONTHS_FULL.forEach((m, i) => { const o = document.createElement("option"); o.value = i + 1; o.textContent = m; monSel.appendChild(o); });
+
+      // определение знака по дню и месяцу
+      const SIGNS = ["Козерог","Водолей","Рыбы","Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог"];
+      const LAST = [19,18,20,19,20,20,22,22,21,22,21,21];
+      const zodiac = (d, m) => d <= LAST[m - 1] ? SIGNS[m - 1] : SIGNS[m];
+
+      const TOTEM = {
+        "Овен": { emoji: "♈", animal: "Степной орёл", latin: "Aquila nipalensis", img: "images/animal-oryol.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Овен — прирождённый лидер, который уверенно идёт к цели. Степной орёл занимает вершину пищевой цепи: зоркий, смелый и свободолюбивый хозяин бескрайних просторов. Как и Овен, он первым встречает опасность и всегда готов защитить свою территорию." },
+        "Телец": { emoji: "♉", animal: "Байбак", latin: "Marmota bobak", img: "images/animal-baybak.jpg", badge: ["Под охраной", "tag--guard"],
+          desc: "Телец ценит стабильность, уют и семейные традиции. Байбак всю жизнь проводит рядом с семьёй, строит сложные норы и заботится о потомстве. Спокойный, осторожный и трудолюбивый — один из главных символов Хомутовской степи." },
+        "Близнецы": { emoji: "♊", animal: "Поликсена", latin: "Zerynthia polyxena", img: "images/animal-poliksena.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Близнецы любознательны, лёгки в общении и любят перемены. Яркая бабочка поликсена порхает с цветка на цветок, исследуя мир и опыляя растения. Её лёгкий полёт — это свобода, тяга к новому и умение быстро приспосабливаться." },
+        "Рак": { emoji: "♋", animal: "Европейская болотная черепаха", latin: "Emys orbicularis", img: "images/animal-cherepaha.jpg", badge: ["Красная книга", "tag--red"],
+          desc: "Раки заботливы, терпеливы и привязаны к дому. Болотная черепаха всю жизнь связана с одним водоёмом, действует осторожно и никогда не спешит. Её спокойствие и мудрость — это внутренняя сила Рака." },
+        "Лев": { emoji: "♌", animal: "Дрофа", latin: "Otis tarda", img: "images/animal-drofa.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Лев — это благородство, уверенность и величие. Дрофа, одна из крупнейших летающих птиц мира, отличается гордой осанкой и достоинством. Настоящая «королева степи», олицетворяющая красоту и силу дикой природы." },
+        "Дева": { emoji: "♍", animal: "Шмель армянский", latin: "Bombus armeniacus", img: "images/animal-shmel.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Девы трудолюбивы, внимательны и любят порядок. Шмель армянский каждый день неустанно собирает нектар и пыльцу, опыляя десятки растений. Его незаметная работа держит всю экосистему — как ответственность и аккуратность Девы." },
+        "Весы": { emoji: "♎", animal: "Журавль-красавка", latin: "Anthropoides virgo", img: "images/animal-krasavka.jpg", badge: ["Под охраной", "tag--guard"],
+          desc: "Весы ценят красоту, гармонию и спокойствие. Журавль-красавка — одна из самых изящных птиц степи: стройная фигура, плавные движения и знаменитые брачные танцы. Символ равновесия, миролюбия и совершенства." },
+        "Скорпион": { emoji: "♏", animal: "Степная гадюка", latin: "Vipera renardi", img: "images/animal-gadyuka.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Скорпионы выдержанны, с сильным характером и умеют себя защитить. Степная гадюка большую часть времени незаметна и никогда не нападает без причины, но при опасности решительно защищается. Символ выносливости и внутренней силы." },
+        "Стрелец": { emoji: "♐", animal: "Кобчик", latin: "Falco vespertinus", img: "images/animal-kobchik.jpg", badge: ["Под охраной", "tag--guard"],
+          desc: "Стрельцы — искатели приключений, влюблённые в свободу и новые горизонты. Кобчик, ловкий сокол, почти всю жизнь проводит в полёте и легко преодолевает огромные расстояния. Стремление вперёд и любовь к простору." },
+        "Козерог": { emoji: "♑", animal: "Перевязка", latin: "Vormela peregusna", img: "images/animal-perevyazka.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Козероги упорны, самостоятельны и преодолевают любые препятствия. Перевязка — один из самых редких хищников степи: несмотря на малый размер, смело защищает территорию и сама добывает пищу. Символ выносливости и силы характера." },
+        "Водолей": { emoji: "♒", animal: "Черноголовый хохотун", latin: "Ichthyaetus ichthyaetus", img: "images/animal-hohotun.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Водолеи свободолюбивы, оригинальны и тянутся к новому. Черноголовый хохотун свободно перемещается между морем и степью, соединяя два мира. Символ открытости, независимости и умения объединять разные стихии." },
+        "Рыбы": { emoji: "♓", animal: "Гигантская вечерница", latin: "Nyctalus lasiopterus", img: "images/animal-vechernitsa.jpg", badge: ["Красная книга РФ", "tag--red"],
+          desc: "Рыбы обладают развитой интуицией и богатым внутренним миром. Гигантская вечерница, крупнейшая летучая мышь Европы, ведёт ночную жизнь и безошибочно ориентируется в темноте через эхолокацию. Она доверяет чувствам больше, чем зрению." }
+      };
+
+      function render(sign) {
+        const t = TOTEM[sign];
+        document.getElementById("totemEmoji").textContent = t.emoji;
+        document.getElementById("totemSign").textContent = "Знак " + sign;
+        document.getElementById("totemAnimal").textContent = t.animal;
+        document.getElementById("totemLatin").textContent = "(" + t.latin + ")";
+        document.getElementById("totemBadge").innerHTML = '<span class="tag ' + t.badge[1] + '">' + t.badge[0] + '</span>';
+        document.getElementById("totemDesc").textContent = t.desc;
+        const img = document.getElementById("totemImg");
+        img.src = t.img; img.alt = t.animal;
+        result.hidden = false;
+        requestAnimationFrame(() => result.classList.add("is-shown"));
+      }
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        render(zodiac(+daySel.value, +monSel.value));
+      });
+      document.getElementById("totemAgain").addEventListener("click", () => {
+        result.classList.remove("is-shown");
+        result.hidden = true;
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    })();
+
+    // ===== мягкое появление блоков при прокрутке =====
+    const revealEls = document.querySelectorAll(
+      ".section__title, .section__lede, .treasure, .calendar, .filters, .plant, .animal, .quiz"
+    );
+    revealEls.forEach(el => el.classList.add("reveal"));
+    document.querySelectorAll(".plant").forEach((el, i) => {
+      el.style.transitionDelay = (i % 5) * 0.1 + "s";
+    });
+    document.querySelectorAll(".animal").forEach((el, i) => {
+      el.style.transitionDelay = (i % 3) * 0.1 + "s";
+    });
+    const showReveal = el => {
+      if (!el.classList.contains("reveal") || el.classList.contains("is-visible")) return;
+      el.classList.add("is-visible");
+      io.unobserve(el);
+      setTimeout(() => {
+        el.classList.remove("reveal", "is-visible");
+        el.style.transitionDelay = "";
+      }, 1100);
+    };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) showReveal(e.target); });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => io.observe(el));
+    const revealInView = () => {
+      revealEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.92 && r.bottom > 0) showReveal(el);
+      });
+    };
+    addEventListener("scroll", revealInView, { passive: true });
+    addEventListener("resize", revealInView, { passive: true });
+    setTimeout(revealInView, 150);
+  </script>
+</body>
+</html>

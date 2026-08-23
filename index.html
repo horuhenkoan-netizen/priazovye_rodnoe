@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Открываю родное Приазовье</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== variables ===== */
+    :root {
+      --color-bg: #ffffff;
+      --color-black: #1b1b1b;
+      --color-gray: #eeeeee;
+      --color-white: #ffffff;
+      --font-display: "Libertinus Sans", serif;
+      --font-body: "Inter", sans-serif;
+      --page-margin: 10.49%; /* 151px @ 1440 */
+    }
+
+    /* ===== reset ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--color-bg);
+      font-family: var(--font-body);
+      color: var(--color-black);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+
+    /* ===== hero с фоновым видео ===== */
+    .hero {
+      position: relative;
+      height: min(56.25vw, 810px);
+      min-height: 560px;
+      background: url("images/hero.jpg") center / cover no-repeat; /* фолбэк, пока грузится видео */
+      overflow: hidden;
+    }
+    .hero__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.2);
+      z-index: 1;
+    }
+    /* рваный белый край снизу (в SVG есть прозрачные поля — сдвигаем вниз) */
+    .hero__brush {
+      position: absolute;
+      bottom: 0;
+      left: -17.6%;
+      width: 131.6%;
+      max-width: none;
+      height: auto;
+      aspect-ratio: 1895.77 / 166.816; /* у SVG нет intrinsic-размера */
+      transform: translateY(52.2%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(96px, 11.95vw, 172px) 6% 0 var(--page-margin);
+      max-width: 1240px;
+    }
+    .hero__title {
+      position: relative;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(52px, 6.71vw, 96.6px);
+      line-height: 1.13;
+      text-transform: uppercase;
+      color: var(--color-white);
+      letter-spacing: 0.01em;
+    }
+    /* рисованный овал вокруг «родное» */
+    .hero__ellipse {
+      position: absolute;
+      left: -0.46em;     /* относительно строки «родное» */
+      top: -0.78em;
+      width: 6.2em;
+      max-width: none;
+      pointer-events: none;
+    }
+    .hero__title .line { display: block; position: relative; }
+    .hero__lede {
+      margin-top: clamp(24px, 2.9vw, 42px);
+      max-width: 546px;
+      font-size: clamp(16px, 1.39vw, 20px);
+      line-height: 1.4;
+      color: var(--color-white);
+    }
+    .hero__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: clamp(28px, 4.3vw, 62px);
+      width: 264px;
+      height: 53px;
+      padding: 12px 16px;
+      background: var(--color-white);
+      border: 2px solid var(--color-black);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 28px;
+      color: var(--color-black);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hero__btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .hero__btn:active { transform: translateY(0); }
+
+    /* ===== новоазовский округ ===== */
+    .district {
+      position: relative;
+      max-width: 1091px;
+      margin: 0 auto;
+      padding: clamp(48px, 6.1vw, 88px) 24px clamp(64px, 8vw, 120px);
+    }
+    /* герб округа в правом верхнем углу секции */
+    .district__crest {
+      position: absolute;
+      top: calc(clamp(48px, 6.1vw, 88px) + 30px);
+      right: 24px;
+      width: clamp(96px, 14.2vw, 205px);
+      height: auto;
+    }
+    .district__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(36px, 4.44vw, 64px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #000;
+    }
+    .district__lede {
+      margin-top: 26px;
+      max-width: 648px;
+      font-size: clamp(16px, 1.39vw, 20px);
+      line-height: 1.35;
+      color: #000;
+    }
+    .district__map-wrap {
+      position: relative;
+      margin: clamp(40px, 4vw, 62px) auto 0;
+      width: 96.8%;
+    }
+    .district__map {
+      width: 100%;
+      mix-blend-mode: multiply;
+    }
+
+    /* ===== интерактивная точка на карте ===== */
+    .map-marker {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    .map-marker__dot {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-black);
+      border: 2.5px solid var(--color-white);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+      z-index: 1;
+    }
+    .map-marker__ring {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(27, 27, 27, 0.35);
+      animation: marker-pulse 2s ease-out infinite;
+    }
+    @keyframes marker-pulse {
+      0%   { transform: scale(1); opacity: 0.7; }
+      70%  { transform: scale(2.6); opacity: 0; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+    .map-marker__label {
+      position: absolute;
+      bottom: calc(100% + 2px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      white-space: nowrap;
+      background: var(--color-black);
+      color: var(--color-white);
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .map-marker:hover .map-marker__dot,
+    .map-marker.is-hot .map-marker__dot { transform: scale(1.35); }
+    .map-marker:hover .map-marker__label,
+    .map-marker.is-hot .map-marker__label {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== карточки мест ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: clamp(40px, 4vw, 62px);
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-white);
+      border: 2px solid var(--color-black);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card--active:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+    .card--flash {
+      animation: card-flash 1.6s ease;
+    }
+    @keyframes card-flash {
+      0%, 60% { box-shadow: 0 0 0 4px rgba(27, 27, 27, 0.35); transform: translateY(-4px); }
+      100%    { box-shadow: 0 0 0 0 rgba(27, 27, 27, 0); transform: translateY(0); }
+    }
+    .card__photo {
+      height: 190px;
+      overflow: hidden;
+    }
+    .card__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card__photo--empty {
+      background: var(--color-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px 22px 24px;
+    }
+    .card__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .card__text {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .card__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      margin-top: 18px;
+      padding: 10px 18px;
+      background: var(--color-black);
+      border: 2px solid var(--color-black);
+      border-radius: 8px;
+      color: var(--color-white);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .card__btn:hover {
+      background: var(--color-white);
+      color: var(--color-black);
+    }
+    .card__soon {
+      align-self: flex-start;
+      margin-top: 18px;
+      padding: 10px 18px;
+      border: 2px solid #c7c7c7;
+      border-radius: 8px;
+      color: #9a9a9a;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .card--disabled {
+      border-color: #d9d9d9;
+    }
+    .card--disabled .card__title,
+    .card--disabled .card__text {
+      color: #9a9a9a;
+    }
+
+    /* ===== мягкие анимации ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(26px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fade {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      /* каскад на первом экране */
+      .hero__title .line { animation: rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+      .hero__title .line:nth-child(1) { animation-delay: 0.1s; }
+      .hero__title .line:nth-child(2) { animation-delay: 0.25s; }
+      .hero__title .line:nth-child(3) { animation-delay: 0.4s; }
+      .hero__ellipse { animation: fade 1.1s ease 0.95s both; }
+      .hero__lede { animation: rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.55s both; }
+      .hero__btn  { animation: rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s both; }
+      /* плавное появление блоков при прокрутке */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== адаптив ===== */
+    @media (max-width: 900px) {
+      :root { --page-margin: 6%; }
+      .hero { min-height: 480px; }
+      .hero__ellipse { display: none; }
+      .hero__btn { width: 100%; max-width: 320px; }
+      .cards { grid-template-columns: 1fr; }
+      .district__crest { width: 84px; top: calc(clamp(48px, 6.1vw, 88px) + 8px); }
+      .district__lede { max-width: calc(100% - 104px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO: фоновое видео -->
+  <section class="hero" id="hero">
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="images/hero.jpg">
+      <source src="video/poppies.mp4" type="video/mp4" />
+    </video>
+    <div class="hero__content">
+      <h1 class="hero__title">
+        <span class="line">Открываю</span>
+        <span class="line">родное
+          <img class="hero__ellipse" src="images/ellipse.png" alt="" aria-hidden="true" />
+        </span>
+        <span class="line">Приазовье</span>
+      </h1>
+      <p class="hero__lede">
+        Заповедные степи, ветер с Азовского моря и мифы Меотиды — интерактивное
+        путешествие по родному краю через карту, видео и живые истории.
+      </p>
+      <a class="hero__btn" href="#map">Открыть карту</a>
+    </div>
+    <img class="hero__brush" src="images/brush.svg" alt="" aria-hidden="true" />
+  </section>
+
+  <!-- НОВОАЗОВСКИЙ ОКРУГ: сразу после хиро -->
+  <section class="district" id="map">
+    <img class="district__crest" src="images/crest.png" alt="Герб Новоазовского муниципального округа" />
+    <h2 class="district__title">новоазовский округ</h2>
+    <p class="district__lede">
+      Округ растянулся вдоль Азовского моря — от степей Хомутово на севере до косы
+      Кривой у Седово. Наведите на карточку, чтобы найти место на карте.
+    </p>
+    <div class="district__map-wrap">
+      <img class="district__map" src="images/map.jpg" alt="Карта Новоазовского округа с населёнными пунктами" />
+      <button class="map-marker" id="markerKhomutovo" style="--x: 69.6%; --y: 38.7%" aria-label="Хомутовская степь — открыть страницу">
+        <span class="map-marker__ring"></span>
+        <span class="map-marker__dot"></span>
+        <span class="map-marker__label">Хомутовская степь</span>
+      </button>
+    </div>
+
+    <!-- карточки мест -->
+    <div class="cards">
+      <article class="card card--active" id="cardKhomutovo">
+        <div class="card__photo">
+          <img src="images/khomutovo.jpg" alt="Каменные бабы в Хомутовской степи" />
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Хомутовская степь</h3>
+          <p class="card__text">
+            Целинная ковыльная степь площадью более тысячи гектаров — один из
+            последних нетронутых участков дикой степи Европы. Весной здесь цветут
+            пионы, ирисы и катраны.
+          </p>
+          <a class="card__btn" href="steppe.html">Открыть страницу</a>
+        </div>
+      </article>
+
+      <article class="card card--disabled" aria-disabled="true">
+        <div class="card__photo card__photo--empty">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="#9a9a9a" stroke-width="1.6"/>
+            <circle cx="8.5" cy="8.5" r="1.8" fill="#9a9a9a"/>
+            <path d="M4 17l5-5 4 4 3-3 4 4" stroke="#9a9a9a" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Азовское море</h3>
+          <p class="card__text">
+            Самое мелкое море в мире — тёплые пляжи, песчаные косы и лиманы
+            южного берега округа.
+          </p>
+          <span class="card__soon">Скоро</span>
+        </div>
+      </article>
+
+      <article class="card card--disabled" aria-disabled="true">
+        <div class="card__photo card__photo--empty">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="#9a9a9a" stroke-width="1.6"/>
+            <circle cx="8.5" cy="8.5" r="1.8" fill="#9a9a9a"/>
+            <path d="M4 17l5-5 4 4 3-3 4 4" stroke="#9a9a9a" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Заповедник «Меотида»</h3>
+          <p class="card__text">
+            Приморские косы и солёные озёра, где гнездятся тысячи куликов,
+            чаек и пеликанов.
+          </p>
+          <span class="card__soon">Скоро</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    // подстраховка автозапуска фонового видео
+    document.querySelector(".hero__video").play().catch(() => {});
+
+    // Точка на карте ↔ карточка «Хомутовская степь»
+    const marker = document.getElementById("markerKhomutovo");
+    const card = document.getElementById("cardKhomutovo");
+
+    marker.addEventListener("click", () => {
+      // переход на страницу «Хомутовская степь»
+      window.location.href = "steppe.html";
+    });
+    card.addEventListener("animationend", () => card.classList.remove("card--flash"));
+
+    // наведение на карточку подсвечивает место на карте
+    card.addEventListener("mouseenter", () => marker.classList.add("is-hot"));
+    card.addEventListener("mouseleave", () => marker.classList.remove("is-hot"));
+
+    // мягкое появление блоков при прокрутке
+    const revealEls = document.querySelectorAll(
+      ".district__crest, .district__title, .district__lede, .district__map-wrap, .card"
+    );
+    revealEls.forEach(el => el.classList.add("reveal"));
+    document.querySelectorAll(".card").forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.12) + "s";
+    });
+    const showReveal = el => {
+      if (!el.classList.contains("reveal") || el.classList.contains("is-visible")) return;
+      el.classList.add("is-visible");
+      io.unobserve(el);
+      // после появления возвращаем элементу обычные transition (ховеры и т.п.)
+      setTimeout(() => {
+        el.classList.remove("reveal", "is-visible");
+        el.style.transitionDelay = "";
+      }, 1100);
+    };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) showReveal(e.target); });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+    // запасной механизм на случай, если IntersectionObserver не сработал
+    const revealInView = () => {
+      revealEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.92 && r.bottom > 0) showReveal(el);
+      });
+    };
+    addEventListener("scroll", revealInView, { passive: true });
+    addEventListener("resize", revealInView, { passive: true });
+    setTimeout(revealInView, 150);
+  </script>
+</body>
+</html>

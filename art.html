@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Степь в живописи и литературе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-bg: #f7f4ee;
+      --color-black: #1b1b1b;
+      --color-white: #ffffff;
+      --color-muted: #6d6a63;
+      --color-accent: #9a5b34;
+      --font-display: "Libertinus Sans", serif;
+      --font-body: "Inter", sans-serif;
+      --page-margin: 10.49%;
+      --read: 720px;
+      --plate: 940px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--color-bg); font-family: var(--font-body); color: var(--color-black); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+
+    /* hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(120% 130% at 50% 0%, #3a2c22 0%, #241a14 60%, #191009 100%);
+      color: #f3ece0; text-align: center;
+      padding: clamp(96px, 12vw, 170px) 24px clamp(56px, 7vw, 96px);
+    }
+    .hero__back {
+      position: absolute; top: 28px; left: var(--page-margin);
+      display: inline-flex; align-items: center; gap: 8px; color: #f3ece0;
+      font-size: 15px; font-weight: 500; text-decoration: none; padding: 8px 14px;
+      border: 1.5px solid rgba(255,255,255,0.5); border-radius: 8px; transition: background 0.15s ease;
+    }
+    .hero__back:hover { background: rgba(255,255,255,0.12); }
+    .hero__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #d9b48c; }
+    .hero__title {
+      margin: 16px auto 0; max-width: 14em;
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(36px, 5vw, 74px); line-height: 1.04; text-transform: uppercase;
+    }
+    .hero__sub { margin: 18px auto 0; max-width: 560px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.5; color: #d8cdbd; }
+
+    /* галерея */
+    .gallery { padding: clamp(48px, 6vw, 96px) 24px clamp(56px, 7vw, 110px); }
+    .plate { max-width: var(--plate); margin: 0 auto; }
+    .plate + .plate, .plate ~ .about, .about + .plate, .poem + .plate, .about + .poem, .poem + .about {
+      margin-top: clamp(52px, 6vw, 96px);
+    }
+    figure.plate { margin: 0 auto; }
+    .plate__frame {
+      border-radius: 6px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(60,40,24,0.28), 0 2px 0 rgba(255,255,255,0.5);
+      background: #fff; padding: 10px;
+    }
+    .plate__frame img { width: 100%; border-radius: 3px; }
+    .plate figcaption {
+      margin-top: 16px; text-align: center;
+      font-size: clamp(15px, 1.4vw, 18px); color: #3a3730; line-height: 1.4;
+    }
+    .plate__artist { font-family: var(--font-display); font-size: 1.15em; }
+    .plate__meta { color: var(--color-muted); }
+
+    /* об авторе */
+    .about {
+      max-width: var(--read); margin-left: auto; margin-right: auto;
+      border-left: 3px solid var(--color-accent); padding: 4px 0 4px 20px;
+    }
+    .about__name { font-weight: 600; font-size: 15px; color: var(--color-accent); letter-spacing: 0.02em; }
+    .about p { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: #46433c; }
+
+    /* стихи */
+    .poem {
+      max-width: var(--read); margin-left: auto; margin-right: auto;
+      text-align: center;
+    }
+    .poem__body {
+      font-family: var(--font-display); font-style: italic;
+      font-size: clamp(17px, 1.7vw, 22px); line-height: 1.62; color: #2e2b25;
+    }
+    .poem__body span { display: block; margin-top: 1.1em; } /* строфа */
+    .poem cite {
+      display: block; margin-top: 20px;
+      font-family: var(--font-body); font-style: normal; font-weight: 500;
+      font-size: 15px; color: var(--color-accent); letter-spacing: 0.02em;
+    }
+    .poem__title { font-style: normal; font-size: 0.72em; color: var(--color-muted); display: block; margin-bottom: 0.4em; }
+
+    .footer {
+      border-top: 1px solid #e0dbd0; padding: 28px 24px 40px; text-align: center; font-size: 14px; color: #857f74;
+    }
+    .footer a { color: var(--color-black); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+      .hero__eyebrow, .hero__title, .hero__sub { animation: rise 0.85s cubic-bezier(0.22,0.61,0.36,1) both; }
+      .hero__title { animation-delay: 0.12s; } .hero__sub { animation-delay: 0.26s; }
+      .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 720px) { :root { --page-margin: 6%; } }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <a class="hero__back" href="steppe.html">&#8592; Хомутовская степь</a>
+    <p class="hero__eyebrow">Поэтический образ</p>
+    <h1 class="hero__title">Степь в живописи и литературе</h1>
+    <p class="hero__sub">Пять полотен русских мастеров и стихи о бескрайней степи — от полудня до звёздной ночи.</p>
+  </section>
+
+  <div class="gallery">
+
+    <!-- 1. Саврасов -->
+    <figure class="plate reveal">
+      <div class="plate__frame"><img src="images/art-savrasov.jpg" alt="Алексей Саврасов. Степь днём. 1852" /></div>
+      <figcaption><span class="plate__artist">Алексей Саврасов</span><br><span class="plate__meta">«Степь днём» · 1852</span></figcaption>
+    </figure>
+    <div class="about reveal">
+      <p class="about__name">Алексей Кондратьевич Саврасов (1830–1897)</p>
+      <p>Русский художник-пейзажист, один из основоположников лирического пейзажа в русской живописи, член-учредитель Товарищества передвижных художественных выставок. Самая известная его картина — «Грачи прилетели».</p>
+    </div>
+
+    <!-- 2. Куинджи. Степь -->
+    <figure class="plate reveal">
+      <div class="plate__frame"><img src="images/art-kuindzhi-steppe.jpg" alt="Архип Куинджи. Степь. 1875" /></div>
+      <figcaption><span class="plate__artist">Архип Куинджи</span><br><span class="plate__meta">«Степь» · 1875</span></figcaption>
+    </figure>
+    <div class="about reveal">
+      <p class="about__name">Архип Иванович Куинджи (1841–1910)</p>
+      <p>Русский художник-пейзажист, мастер световых эффектов. Известен картинами «Берёзовая роща», «Лунная ночь на Днепре». Был членом Товарищества передвижников, позже преподавал в Академии художеств; прославился умением создавать на полотнах эффект свечения.</p>
+    </div>
+
+    <!-- 3. Куинджи. Степь вечером + Бунин -->
+    <figure class="plate reveal">
+      <div class="plate__frame"><img src="images/art-kuindzhi-evening.jpg" alt="Архип Куинджи. Степь вечером" /></div>
+      <figcaption><span class="plate__artist">Архип Куинджи</span><br><span class="plate__meta">«Степь вечером»</span></figcaption>
+    </figure>
+    <blockquote class="poem reveal">
+      <p class="poem__body">
+        Гаснет вечер, даль синеет,<br>
+        Солнышко садится,<br>
+        Степь да степь кругом — и всюду<br>
+        Нива колосится!<br>
+        Пахнет мёдом, зацветает<br>
+        Белая гречиха…<br>
+        Звон к вечерне из деревни<br>
+        Долетает тихо…<br>
+        А вдали кукушка в роще<br>
+        Медленно кукует…<br>
+        Счастлив тот, кто на работе<br>
+        В поле заночует!
+        <span>Гаснет вечер, скрылось солнце.<br>
+        Лишь закат краснеет…<br>
+        Счастлив тот, кому зарёю<br>
+        Тёплый ветер веет;<br>
+        Для кого мерцают кротко,<br>
+        Светятся с приветом<br>
+        В тёмном небе тёмной ночью<br>
+        Звёзды тихим светом;<br>
+        Кто устал на ниве за день<br>
+        И уснёт глубоко<br>
+        Мирным сном под звёздным небом<br>
+        На степи широкой!</span>
+      </p>
+      <cite>Иван Бунин</cite>
+    </blockquote>
+    <div class="about reveal">
+      <p class="about__name">Иван Алексеевич Бунин (1870–1953)</p>
+      <p>Русский писатель и поэт, первый русский лауреат Нобелевской премии по литературе (1933). Известен рассказами «Антоновские яблоки», «Тёмные аллеи» и романом «Жизнь Арсеньева»; с 1920 года жил в эмиграции.</p>
+    </div>
+
+    <!-- 4. Айвазовский. Тройка -->
+    <figure class="plate reveal">
+      <div class="plate__frame"><img src="images/art-aivazovsky-troika.jpg" alt="Иван Айвазовский. Тройка в степи. 1882" /></div>
+      <figcaption><span class="plate__artist">Иван Айвазовский</span><br><span class="plate__meta">«Тройка в степи» · 1882</span></figcaption>
+    </figure>
+    <div class="about reveal">
+      <p class="about__name">Иван Константинович Айвазовский (1817–1900)</p>
+      <p>Русский художник-маринист, мастер морских пейзажей; самые известные работы — «Девятый вал», «Чёрное море». Написал свыше 6000 картин, много сделал для родного города Феодосии.</p>
+    </div>
+
+    <!-- 5. Айвазовский. Обоз + Фет -->
+    <figure class="plate reveal">
+      <div class="plate__frame"><img src="images/art-aivazovsky-oboz.jpg" alt="Иван Айвазовский. Обоз в степи" /></div>
+      <figcaption><span class="plate__artist">Иван Айвазовский</span><br><span class="plate__meta">«Обоз в степи»</span></figcaption>
+    </figure>
+    <blockquote class="poem reveal">
+      <p class="poem__body">
+        <span class="poem__title">«Степь вечером»</span>
+        Клубятся тучи, млея в блеске алом,<br>
+        Хотят в росе понежиться поля,<br>
+        В последний раз, за третьим перевалом,<br>
+        Пропал ямщик, звеня и не пыля.
+        <span>Нигде жилья не видно на просторе.<br>
+        Вдали огня иль песни — и не ждёшь!<br>
+        Всё степь да степь. Безбрежная, как море,<br>
+        Волнуется и наливает рожь.</span>
+        <span>За облаком до половины скрыта,<br>
+        Луна светить ещё не смеет днём.<br>
+        Вот жук взлетел и прожужжал сердито,<br>
+        Вот лунь проплыл, не шевеля крылом.</span>
+        <span>Покрылись нивы сетью золотистой,<br>
+        Там перепел откликнулся вдали,<br>
+        И слышу я, в изложине росистой<br>
+        Вполголоса скрипят коростели.</span>
+        <span>Уж сумраком пытливый взор обманут.<br>
+        Среди тепла прохладой стало дуть.<br>
+        Луна чиста. Вот с неба звёзды глянут,<br>
+        И, как река, засветит Млечный Путь.</span>
+      </p>
+      <cite>Афанасий Фет, &lt;1854&gt;</cite>
+    </blockquote>
+    <div class="about reveal">
+      <p class="about__name">Афанасий Афанасьевич Фет (1820–1892)</p>
+      <p>Русский поэт-лирик, переводчик и мемуарист. Один из самых тонких мастеров пейзажной и любовной лирики в русской поэзии.</p>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <a href="index.html">Открываю родное Приазовье</a> · Степь в живописи и литературе
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+    setTimeout(() => els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.95) el.classList.add("is-visible"); }), 120);
+    addEventListener("scroll", () => els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.95 && r.bottom > 0) el.classList.add("is-visible"); }), { passive: true });
+  </script>
+</body>
+</html>

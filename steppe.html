@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хомутовская степь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-black: #1b1b1b;
+      --color-white: #ffffff;
+      --color-latin: #6d8493;
+      --color-accent: #2f8f57;
+      --font-display: "Libertinus Sans", serif;
+      --font-body: "Inter", sans-serif;
+      --page-margin: 10.49%;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--color-bg); font-family: var(--font-body); color: var(--color-black); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+
+    /* hero */
+    .hero {
+      position: relative; height: min(46vw, 560px); min-height: 400px;
+      background: url("images/khomutovo.jpg") center 40% / cover no-repeat; overflow: hidden;
+    }
+    .hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.34); }
+    .hero__brush {
+      position: absolute; bottom: 0; left: -17.6%; width: 131.6%; max-width: none; height: auto;
+      aspect-ratio: 1895.77 / 166.816; transform: translateY(52.2%); pointer-events: none; z-index: 2;
+    }
+    .hero__back {
+      position: absolute; top: 28px; left: var(--page-margin); z-index: 3;
+      display: inline-flex; align-items: center; gap: 8px; color: var(--color-white);
+      font-size: 15px; font-weight: 500; text-decoration: none; padding: 8px 14px;
+      border: 1.5px solid rgba(255,255,255,0.7); border-radius: 8px; transition: background 0.15s ease;
+    }
+    .hero__back:hover { background: rgba(255,255,255,0.15); }
+    .hero__content { position: relative; z-index: 1; padding: clamp(96px, 11vw, 150px) 6% 0 var(--page-margin); }
+    .hero__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #cfe6d8; }
+    .hero__title {
+      margin-top: 12px; font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(40px, 6vw, 88px); line-height: 1.02; text-transform: uppercase; color: var(--color-white);
+    }
+    .hero__lede { margin-top: 16px; max-width: 620px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: #f0efe9; }
+
+    /* хаб */
+    .hub { max-width: 1120px; margin: 0 auto; padding: clamp(48px, 5.5vw, 88px) 24px clamp(56px, 7vw, 110px); }
+    .hub__intro { max-width: 720px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; color: #444; }
+    .hub__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: clamp(32px, 3.6vw, 52px); }
+    .hub-card {
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      border: 2px solid var(--color-black); border-radius: 14px; overflow: hidden; background: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hub-card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0,0,0,0.14); }
+    .hub-card__photo { height: 200px; overflow: hidden; background: #f2f1ee; }
+    .hub-card__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .hub-card:hover .hub-card__photo img { transform: scale(1.05); }
+    .hub-card__body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .hub-card__eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+    .hub-card__title { margin-top: 8px; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.1; text-transform: uppercase; }
+    .hub-card__text { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #55606a; flex: 1; }
+    .hub-card__go { margin-top: 18px; display: inline-flex; align-items: center; gap: 7px; font-weight: 500; font-size: 15px; }
+    .hub-card__go svg { transition: transform 0.15s ease; }
+    .hub-card:hover .hub-card__go svg { transform: translateX(4px); }
+
+    .footer { border-top: 1px solid #e3e3e0; padding: 28px 24px 40px; text-align: center; font-size: 14px; color: #777; }
+    .footer a { color: var(--color-black); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+      .hero__eyebrow, .hero__title, .hero__lede { animation: rise 0.85s cubic-bezier(0.22,0.61,0.36,1) both; }
+      .hero__title { animation-delay: 0.12s; } .hero__lede { animation-delay: 0.26s; }
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 720px) { :root { --page-margin: 6%; } .hero { min-height: 360px; } }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <a class="hero__back" href="index.html">&#8592; На главную</a>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Новоазовский округ</p>
+      <h1 class="hero__title">Хомутовская степь</h1>
+      <p class="hero__lede">
+        Целинная ковыльная степь и один из старейших заповедников Донбасса. Выберите,
+        с чего начать знакомство.
+      </p>
+    </div>
+    <img class="hero__brush" src="images/brush.svg" alt="" aria-hidden="true" />
+  </section>
+
+  <section class="hub">
+    <p class="hub__intro">
+      Более тысячи гектаров нетронутой степи, тысячелетняя история, сотни редких
+      растений и животных. Здесь собрано всё, что стоит узнать о заповеднике.
+    </p>
+    <div class="hub__grid">
+
+      <a class="hub-card reveal" href="history.html">
+        <div class="hub-card__photo"><img src="images/hist-steppe.jpg" alt="Хомутовская степь" /></div>
+        <div class="hub-card__body">
+          <span class="hub-card__eyebrow">История</span>
+          <h2 class="hub-card__title">Приазовье сквозь века</h2>
+          <p class="hub-card__text">От табунной толоки до заповедника: каменные бабы, создатели, бой 1943 года и съёмки фильма «Степь».</p>
+          <span class="hub-card__go">Читать историю <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="hub-card reveal" href="flora.html">
+        <div class="hub-card__photo"><img src="images/plant-peony.jpg" alt="Флора и фауна степи" /></div>
+        <div class="hub-card__body">
+          <span class="hub-card__eyebrow">Природа</span>
+          <h2 class="hub-card__title">Флора и Фауна</h2>
+          <p class="hub-card__text">Растения и животные степи, календари цветения и наблюдений, викторины со стикерами и игра «Тотемное животное».</p>
+          <span class="hub-card__go">Открыть раздел <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="hub-card reveal" href="art.html">
+        <div class="hub-card__photo"><img src="images/art-aivazovsky-oboz.jpg" alt="Степь в живописи и литературе" /></div>
+        <div class="hub-card__body">
+          <span class="hub-card__eyebrow">Искусство</span>
+          <h2 class="hub-card__title">Степь в живописи и литературе</h2>
+          <p class="hub-card__text">Полотна Саврасова, Куинджи и Айвазовского и стихи Бунина и Фета — поэтический образ степи.</p>
+          <span class="hub-card__go">Смотреть галерею <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="hub-card reveal" href="guide.html">
+        <div class="hub-card__photo"><img src="images/map.jpg" alt="Полезные сайты о заповеднике" /></div>
+        <div class="hub-card__body">
+          <span class="hub-card__eyebrow">Навигатор</span>
+          <h2 class="hub-card__title">Полезные сайты</h2>
+          <p class="hub-card__text">Проверенные путеводители, статьи, библиотеки, карта и фильм «Степь» — гид по внешним источникам.</p>
+          <span class="hub-card__go">Открыть гид <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="index.html">Открываю родное Приазовье</a> · Хомутовская степь
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll(".reveal");
+    els.forEach((el, i) => { el.style.transitionDelay = (i * 0.1) + "s"; });
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    els.forEach(el => io.observe(el));
+    setTimeout(() => els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.95) el.classList.add("is-visible"); }), 120);
+  </script>
+</body>
+</html>
